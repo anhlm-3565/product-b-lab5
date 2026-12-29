@@ -42,3 +42,18 @@ PL không chấm lại từng việc ngoài các issue mẫu.
 - **Chưa tốt:** skill chấm bộ luật giờ lái thấp (2 đến 3 SWP mỗi luật) vì nó chỉ nhìn cấu trúc code. Rủi ro pháp lý không nằm trong thang điểm, phải bù bằng hệ số giờ.
 - **Chưa tốt:** AI viết báo cáo tiến độ theo hướng dễ nghe. Bản đầu ghi việc trễ 2 ngày thành "đã bắt đầu sớm" và không nói Sprint 2 quá tải. Phải có người đọc lại chỉ để tìm chỗ tô hồng.
 - **Chưa có cách:** kiểm xem đơn giá giờ có đúng không khi chưa có sprint thật.
+
+## 4. Thời gian
+
+**Tổng thời gian: 5,5 giờ.**
+
+| Việc | AI (giờ) | Người (giờ) | Tổng (giờ) |
+|---|---|---|---|
+| Đọc đề, chốt cách làm |  | 0,5 | 0,5 |
+| Chia việc, chấm SWP, quy giờ, viết tài liệu, soát 2 vòng | 0,7 |  | 0,7 |
+| Làm hồ sơ PM theo bộ skill, chia lại việc dài, chấm lại | 0,4 |  | 0,4 |
+| PL chốt mốc, nguồn lực, issue mẫu, rủi ro, vấn đề |  | 1,0 | 1,0 |
+| PL đọc tài liệu, kiểm issue và Project |  | 1,5 | 1,5 |
+| Đưa lên GitHub, soát lại theo đề và sửa, viết skill; người kiểm bản sửa | 0,4 | 0,5 | 0,9 |
+| Đọc báo cáo, đóng gói và nộp |  | 0,5 | 0,5 |
+| **Tổng** | **1,5** | **4,0** | **5,5** |
