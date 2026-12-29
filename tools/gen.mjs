@@ -420,18 +420,20 @@ PL không chấm lại từng việc ngoài các issue mẫu.
 
 ## 4. Thời gian
 
-**Tổng thời gian: 5,5 giờ.**
+**Tổng thời gian: 10,5 giờ.**
 
 | Việc | AI (giờ) | Người (giờ) | Tổng (giờ) |
 |---|---|---|---|
-| Đọc đề, chốt cách làm |  | 0,5 | 0,5 |
+| Đọc đề, xem lại LAB-4, chốt cách làm |  | 1,0 | 1,0 |
 | Chia việc, chấm SWP, quy giờ, viết tài liệu, soát 2 vòng | 0,7 |  | 0,7 |
 | Làm hồ sơ PM theo bộ skill, chia lại việc dài, chấm lại | 0,4 |  | 0,4 |
-| PL chốt mốc, nguồn lực, issue mẫu, rủi ro, vấn đề |  | 1,0 | 1,0 |
-| PL đọc tài liệu, kiểm issue và Project |  | 1,5 | 1,5 |
-| Đưa lên GitHub, soát lại theo đề và sửa, viết skill; người kiểm bản sửa | 0,4 | 0,5 | 0,9 |
-| Đọc báo cáo, đóng gói và nộp |  | 0,5 | 0,5 |
-| **Tổng** | **1,5** | **4,0** | **5,5** |
+| PL chốt mốc, nguồn lực, issue mẫu, rủi ro, vấn đề |  | 1,5 | 1,5 |
+| PL duyệt cách chia việc, xem issue và Project |  | 2,0 | 2,0 |
+| PL duyệt estimate, so với LAB-1 |  | 1,0 | 1,0 |
+| PL duyệt PREMISE, báo cáo tiến độ |  | 1,5 | 1,5 |
+| Đưa lên GitHub, soát lại theo đề và sửa, viết skill; người kiểm bản sửa | 0,4 | 1,0 | 1,4 |
+| Đọc báo cáo, đóng gói và nộp |  | 1,0 | 1,0 |
+| **Tổng** | **1,5** | **9,0** | **10,5** |
 `)
 
 /* ---------- issues.json ---------- */
