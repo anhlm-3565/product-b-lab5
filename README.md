@@ -14,12 +14,12 @@
 | Mục | Đường dẫn |
 |---|---|
 | Repo | https://github.com/anhlm-3565/product-b-lab5 |
-| LAB-1 đến LAB-4, mục lục cả bài | https://github.com/anhlm-3565/product-b-cold-chain |
-| Thiết kế LAB-4 mà backlog dựa vào | https://github.com/anhlm-3565/product-b-cold-chain/tree/main/LAB-4/specs |
+| LAB-1 đến LAB-4, mục lục cả bài (riêng tư) | https://github.com/anhlm-3565/product-b-cold-chain |
+| Thiết kế LAB-4 mà backlog dựa vào (riêng tư) | https://github.com/anhlm-3565/product-b-cold-chain/tree/main/LAB-4/specs |
 | GitHub Project | https://github.com/users/anhlm-3565/projects/1 |
 | Báo cáo HTML của skill chấm SWP | [`anhlm-3565/estimate-swp-report.html`](./anhlm-3565/estimate-swp-report.html) |
 
-Repo và Project để **riêng tư** như LAB-2: người chấm cần được mời vào hai repo và Project. Đã mở thử khi không đăng nhập ngày 29/12/2026: cả hai báo không tìm thấy, đúng như chủ đích.
+Repo và Project **công khai**. Đã mở thử khi không đăng nhập ngày 29/12/2026: repo, issue, file HTML và Project đều xem được. Báo cáo HTML thì tải về rồi mở bằng trình duyệt, vì GitHub chỉ hiện mã nguồn. Repo LAB-1 đến LAB-4 là repo riêng tư, người chấm cần được mời; người khác sẽ thấy lỗi 404.
 
 Trên Project, issue cha và epic mang **tổng** của các việc con. Cộng cột SWP hoặc Giờ thì lọc `Cấp = Việc`, nếu không sẽ đếm hai lần.
 

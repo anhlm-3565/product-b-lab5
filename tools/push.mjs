@@ -56,7 +56,7 @@ if (mode === 'project') {
     st.project = p; save()
   }
   const P = st.project.id
-  await gql('mutation($i:UpdateProjectV2Input!){updateProjectV2(input:$i){projectV2{public}}}', { i: { projectId: P, public: false, shortDescription: 'Backlog và Sprint 1 giả lập. Khách hàng giả định.', readme: `Bài LAB-5, đề Product B. Tài liệu: https://github.com/${owner}/${repo}\nLAB-1 đến LAB-4: https://github.com/${owner}/product-b-cold-chain\n\nEpic và issue cha mang tổng của việc con. Cộng SWP hoặc giờ thì lọc trường Cấp = Việc.` } })
+  await gql('mutation($i:UpdateProjectV2Input!){updateProjectV2(input:$i){projectV2{public}}}', { i: { projectId: P, public: true, shortDescription: 'Backlog và Sprint 1 giả lập. Khách hàng giả định.', readme: `Bài LAB-5, đề Product B. Tài liệu: https://github.com/${owner}/${repo}\nLAB-1 đến LAB-4: https://github.com/${owner}/product-b-cold-chain\n\nEpic và issue cha mang tổng của việc con. Cộng SWP hoặc giờ thì lọc trường Cấp = Việc.` } })
   const fields = async () => Object.fromEntries((await gql('query($p:ID!){node(id:$p){... on ProjectV2{fields(first:50){nodes{... on ProjectV2FieldCommon{id name} ... on ProjectV2SingleSelectField{options{id name}} ... on ProjectV2IterationField{configuration{iterations{id title} completedIterations{id title}}}}}}}}', { p: P })).node.fields.nodes.map((f) => [f.name, f]))
   let F = await fields()
   const add = async (name, dataType, extra = {}) => { if (!F[name]) await gql('mutation($i:CreateProjectV2FieldInput!){createProjectV2Field(input:$i){projectV2Field{... on ProjectV2FieldCommon{id}}}}', { i: { projectId: P, name, dataType, ...extra } }) }
@@ -84,7 +84,7 @@ if (mode === 'verify') {
   const got = {}; let after = null
   do {
     const c = (await gql('query($p:ID!,$a:String){node(id:$p){... on ProjectV2{public items(first:50,after:$a){pageInfo{hasNextPage endCursor} nodes{content{... on Issue{number title state parent{number}}} fieldValues(first:20){nodes{... on ProjectV2ItemFieldNumberValue{number field{... on ProjectV2FieldCommon{name}}} ... on ProjectV2ItemFieldSingleSelectValue{name field{... on ProjectV2FieldCommon{name}}} ... on ProjectV2ItemFieldIterationValue{title field{... on ProjectV2FieldCommon{name}}}}}}}}}}', { p: st.project.id, a: after })).node
-    if (!after) console.log('Project công khai:', c.public, '(chủ đích: riêng tư)')
+    if (!after) console.log('Project công khai:', c.public)
     for (const n of c.items.nodes) got[n.content.number] = { ...n.content, ...Object.fromEntries(n.fieldValues.nodes.filter((f) => f.field).map((f) => [f.field.name, f.number ?? f.title ?? f.name])) }
     after = c.items.pageInfo.hasNextPage ? c.items.pageInfo.endCursor : null
   } while (after)

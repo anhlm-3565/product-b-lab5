@@ -49,7 +49,7 @@ w('README.md', `
 
 ## 2. Link
 
-${tb(['Mục', 'Đường dẫn'], [['Repo', L.repo], ['LAB-1 đến LAB-4, mục lục cả bài', 'https://github.com/anhlm-3565/product-b-cold-chain'], ['Thiết kế LAB-4 mà backlog dựa vào', 'https://github.com/anhlm-3565/product-b-cold-chain/tree/main/LAB-4/specs'], ['GitHub Project', L.project], ['Báo cáo HTML của skill chấm SWP', `[\`${HTML}\`](./${HTML})`]])}
+${tb(['Mục', 'Đường dẫn'], [['Repo', L.repo], ['LAB-1 đến LAB-4, mục lục cả bài (riêng tư)', 'https://github.com/anhlm-3565/product-b-cold-chain'], ['Thiết kế LAB-4 mà backlog dựa vào (riêng tư)', 'https://github.com/anhlm-3565/product-b-cold-chain/tree/main/LAB-4/specs'], ['GitHub Project', L.project], ['Báo cáo HTML của skill chấm SWP', `[\`${HTML}\`](./${HTML})`]])}
 
 ${L.checked}
 
