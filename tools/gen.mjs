@@ -38,7 +38,7 @@ const specMap = [
 w('README.md', `
 # Yuki Cold Logistics: chia việc và báo cáo tiến độ
 
-**Dự án:** hệ thống kho lạnh và vận tải 3 dải nhiệt (khách hàng giả định) · **Mã học viên:** ${ME} · **Đề:** Product B, LAB-5
+**Dự án:** hệ thống kho lạnh và vận tải 3 dải nhiệt (khách hàng giả định) · **Mã học viên:** B123565 · **Đề:** Product B, LAB-5
 
 ## 1. Tổng quan
 
