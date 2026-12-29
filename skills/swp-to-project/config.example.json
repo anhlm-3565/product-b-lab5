@@ -1,0 +1,20 @@
+{
+  "owner": "anhlm-3565",
+  "repo": "product-b-lab5",
+  "state": "push-state.json",
+  "hours": {
+    "rates": { "code": 5, "ha-tang": 4.5, "kiem-thu": 4.5, "thiet-ke": 3.5, "lam-ro": 3.5 },
+    "multipliers": { "gio-lai-2024": 1.2 },
+    "roundTo": 0.5
+  },
+  "levels": ["Epic", "Nhóm", "Việc"],
+  "sprint": { "start": "2027-01-04", "days": 14 },
+  "labelColors": { "epic": "5319e7", "gio-lai-2024": "b60205" },
+  "project": {
+    "number": 1,
+    "title": "Product B · Yuki Cold Logistics · LAB-5",
+    "description": "Backlog và Sprint 1 giả lập. Khách hàng giả định.",
+    "public": false,
+    "fields": { "swp": "SWP", "hours": "Giờ ước tính", "level": "Cấp", "who": "Người làm (giả định)", "sprint": "Sprint" }
+  }
+}

@@ -35,7 +35,8 @@ Trên Project, issue cha và epic mang **tổng** của các việc con. Cộng 
 | `AI-report.md` | Skill và prompt đã dùng, cách soát kết quả của AI |
 | `anhlm-3565/` | Báo cáo HTML của skill chấm SWP, ảnh burndown |
 | `project/` | Hồ sơ quản lý dự án bằng tiếng Nhật do nhóm skill `pm-*` lập: lịch, danh sách việc, rủi ro, vấn đề, tiến độ, báo cáo tuần |
-| `tools/` | Dữ liệu backlog và script sinh tài liệu, tạo issue. Không phải skill |
+| `skills/` | Skill tự viết [`swp-to-project`](./skills/swp-to-project/SKILL.md): quy SWP ra giờ, tạo issue và Project, đọc lại để so |
+| `tools/` | Dữ liệu backlog và script riêng của bài này, dùng để sinh tài liệu và tạo issue |
 
 ## 4. Spec → epic
 
