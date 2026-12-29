@@ -72,6 +72,8 @@ ${tb(['File/thư mục', 'Nội dung'], [
 ## 4. Spec → epic
 
 ${tb(['Spec', 'Epic trên Project', 'Ghi chú'], specMap.map(([a, n, c]) => [a, E(n), c]))}
+
+11 ADR và 6 file cơ sở dữ liệu đi vào nhiều epic, xem [task-breakdown.md](./task-breakdown.md) mục 2.
 `)
 
 /* ---------- PREMISE ---------- */
@@ -140,6 +142,10 @@ Ngoặc đơn là sub-issue.
 
 ${tb(['Spec', 'Epic', 'Issue/sub-issue', 'Phần spec chưa thành issue và vì sao'], specMap.map(([a, n], i) => [a, `#${n}`, kids(n), miss[i]]))}
 
+Quyết định kiến trúc và thiết kế cơ sở dữ liệu của LAB-4 đi vào các issue sau:
+
+${tb(['Spec', 'Epic', 'Issue/sub-issue chính', 'Phần spec chưa thành issue và vì sao'], [["ADR-0001 kiến trúc production",1,[16,29,41],""],["ADR-0002 bộ luật nằm trong ứng dụng","4, 7",[84,126],""],["ADR-0003 tách hai loại hạn",4,[84,85],""],["ADR-0004 đảo hạn ở bốn cổng","4, 5, 8",[88,106,153,161],""],["ADR-0005 khóa dòng khi phân bổ",4,[90,100],""],["ADR-0006 phiên bản theo ngày hiệu lực",2,[57],""],["ADR-0007 giờ lái chặn cứng",7,[126,124],""],["ADR-0008 nạp nhiệt độ chạy nền",9,[179],""],["ADR-0009 hàng đợi POD khi mất mạng",8,[158,167],""],["ADR-0010 ba nhóm truy xuất",10,[191],""],["ADR-0011 nhật ký chỉ ghi thêm",1,[33,25],""],["6 file `*_DB.md`: MASTER, INVENTORY, ORDER, TRANSPORT, QUALITY, PLATFORM",1,[23],"11 chức năng chưa có bảng, xem mục 4"]].map(([a, e, n, m]) => [a, String(e).split(', ').map((x) => '#' + x).join(', '), n.map((x) => `[#${x}](${L.repo}/issues/${x})`).join(', '), m || 'Không có']))}
+
 ## 3. Hạng mục ràng buộc đặc thù
 
 ${tb(['Ràng buộc', 'Issue', 'Vì sao tách riêng'], [
@@ -156,13 +162,13 @@ Một issue có thể mang nhiều ràng buộc.
 ## 4. Chỗ hở, mâu thuẫn trong spec LAB-4
 
 ${tb(['Spec', 'Chỗ hở/mâu thuẫn', 'Xử lý'], [
-  ['EVALUATE_ROUTE 4.1 (No 6)', 'Cộng giờ từ đầu năm nhưng không có đường nạp giờ công cũ. Tài xế gần chạm 960 giờ vẫn được xếp tuyến', `Bổ sung vào phạm vi: PREMISE S1. Thiết kế viết ở ${I('7.9a')}`],
-  ['PUBLISH_ROUTE 4.4, MST-3', 'Bắt buộc có phiên bản quy định giờ lái, mà không chỗ nào tạo được phiên bản đó', `Bổ sung vào phạm vi: PREMISE S2. Làm ở ${Is('2.5 7.2')}`],
+  ['EVALUATE_ROUTE 4.1 (No 6)', 'Cộng giờ từ đầu năm nhưng không có đường nạp giờ công cũ. Tài xế gần chạm 960 giờ vẫn được xếp tuyến', `Tạo issue làm rõ: ${I('7.9a')} viết thiết kế (PREMISE S1)`],
+  ['PUBLISH_ROUTE 4.4, MST-3', 'Bắt buộc có phiên bản quy định giờ lái, mà không chỗ nào tạo được phiên bản đó', `Tạo issue làm rõ: ${Is('2.5 7.2')} (PREMISE S2)`],
   ['EVALUATE_ROUTE 4.1 (No 8)', 'Trừ giờ bất khả kháng đã duyệt, nhưng không màn hình hay API nào ghi và duyệt sự kiện', `Tạo issue làm rõ: ${I('7.10')}. Tới khi xong, giờ không được trừ, tức là chặt hơn luật`],
-  ['`common-spec.md` mục 5 và `api-list.md`', 'Sơ đồ cho phép trả phân bổ, hủy dòng đơn; danh mục API không có', `Bổ sung vào phạm vi: PREMISE S5. Hợp đồng API viết ở ${I('4.5a')}`],
-  ['RECORD_POD, ADR-0009', 'POD lệch được giữ lại, nhưng không có cách xử lý', `Bổ sung vào phạm vi: PREMISE S6. Thiết kế viết ở ${I('8.7a')}`],
-  ['YCC_RECEIVING_INSPECTION, RCV-3', 'Có lỗi cho phiếu `confirmed`, không có gì chuyển phiếu sang trạng thái đó. Người duyệt không có danh sách việc chờ', `Bổ sung vào phạm vi: PREMISE S3, S4. Làm ở ${Is('2.7 3.4')}`],
-  ['DLV-4, `api-list.md`', 'Tải được bằng chứng lên, không xem lại được', `Bổ sung vào phạm vi: PREMISE S7. Làm ở ${I('1.8b')}`],
+  ['`common-spec.md` mục 5 và `api-list.md`', 'Sơ đồ cho phép trả phân bổ, hủy dòng đơn; danh mục API không có', `Tạo issue làm rõ: ${I('4.5a')} viết hợp đồng API (PREMISE S5)`],
+  ['RECORD_POD, ADR-0009', 'POD lệch được giữ lại, nhưng không có cách xử lý', `Tạo issue làm rõ: ${I('8.7a')} viết thiết kế (PREMISE S6)`],
+  ['YCC_RECEIVING_INSPECTION, RCV-3', 'Có lỗi cho phiếu `confirmed`, không có gì chuyển phiếu sang trạng thái đó. Người duyệt không có danh sách việc chờ', `Tạo issue làm rõ: ${Is('2.7 3.4')} (PREMISE S3, S4)`],
+  ['DLV-4, `api-list.md`', 'Tải được bằng chứng lên, không xem lại được', `Tạo issue làm rõ: ${I('1.8b')} (PREMISE S7)`],
   ['DEPART_ROUTE, RTE-2', 'Tuyến quá hạn phải xếp sang ngày khác, nhưng ngày giao chỉ ERP đổi được và luồng ERP chưa thiết kế', `Tạo issue làm rõ: ${I('8.9')} (Q-L4-13), ${I('12.11')}`],
   ['EVALUATE_ROUTE 4.2', 'Làm thêm chỉ tính phần vượt 8 giờ một ngày, chưa tính vượt 40 giờ một tuần. Giới hạn 960 giờ có thể bị tính thiếu', `Tạo issue làm rõ: ${I('7.1')} (Q-L4-12)`],
   ['Câu hỏi mở LAB-4', `Hạn trả lời là "trước khi code", nhưng Sprint 1 đã code bộ luật lô`, 'Giả định: PREMISE G3'],
@@ -296,6 +302,8 @@ const M2 = M.map((m, i) => [...m, dmy(mx(fix, ms[i][1]))])
 w('progress-report.md', `
 # Báo cáo tiến độ Sprint 1
 
+**Iteration trên Project:** [Sprint 1](${L.project}/views/2) · **Khoảng thời gian giả lập:** ${dmy(sprintRange(1)[0])} đến ${dmy(sprintRange(1)[1])} · **Bản gửi khách:** [báo cáo tuần tiếng Nhật](./project/01_management/reports/2027-01-15-weekly-report.md)
+
 > Số liệu giả lập cho bài LAB-5. Trạng thái khớp với GitHub Project.
 >
 > **SWP** là điểm đo độ lớn của việc, không phải giờ. **BE, FE, INF, QA, BrSE** là vai trò: lập trình phía máy chủ, giao diện, hạ tầng, kiểm thử, kỹ sư cầu nối.
@@ -393,6 +401,7 @@ ${tb(['Bước', 'Ai soát', 'Vấn đề tìm ra', 'Xử lý'], [
   ['Cả bộ tài liệu, lần 1', 'Một agent khác, không thấy phần giải thích của người viết', '15 lỗi. Nặng nhất: báo cáo tiến độ để khách hiểu là khách làm trễ mốc, trong khi tính lại lịch thì số ngày lùi là do đội', 'Tính lại từng nguyên nhân bằng script, viết lại báo cáo; sửa ngày nghỉ, câu so với LAB-1, trích dẫn sai mục'],
   ['Cả bộ tài liệu, lần 2', 'Agent soát của `tkm:review-doc`', L.reviewFound, L.reviewFix],
   ['Trước khi đưa lên GitHub', 'PL', L.pl, 'Đưa lên GitHub'],
+  ['Sau khi đưa lên GitHub', '**PL** yêu cầu soát lại, AI đối chiếu từng câu của đề', 'Bảng chỗ hở dùng cách xử lý ngoài 4 cách đề cho; ADR và file cơ sở dữ liệu chưa có trong bảng spec → issue; Project ẩn cột SWP và giờ', 'Sửa cả ba, mở lại bằng cửa sổ ẩn danh'],
 ])}
 
 PL không chấm lại từng việc ngoài các issue mẫu.

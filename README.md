@@ -19,7 +19,7 @@
 | GitHub Project | https://github.com/users/anhlm-3565/projects/1 |
 | Báo cáo HTML của skill chấm SWP | [`anhlm-3565/estimate-swp-report.html`](./anhlm-3565/estimate-swp-report.html) |
 
-Repo và Project **công khai**. Đã mở thử khi không đăng nhập ngày 29/12/2026: repo, issue, file HTML và Project đều xem được. Báo cáo HTML thì tải về rồi mở bằng trình duyệt, vì GitHub chỉ hiện mã nguồn. Repo LAB-1 đến LAB-4 là repo riêng tư, người chấm cần được mời; người khác sẽ thấy lỗi 404.
+Repo và Project **công khai**. Đã mở thử bằng cửa sổ ẩn danh ngày 29/12/2026: repo và Project (tab Backlog, Sprint 1) đều xem được mà không cần đăng nhập. Báo cáo HTML thì tải về rồi mở bằng trình duyệt, vì GitHub chỉ hiện mã nguồn. Repo LAB-1 đến LAB-4 là repo riêng tư, người chấm cần được mời; người khác sẽ thấy lỗi 404.
 
 Trên Project, issue cha và epic mang **tổng** của các việc con. Cộng cột SWP hoặc Giờ thì lọc `Cấp = Việc`, nếu không sẽ đếm hai lần.
 
@@ -53,3 +53,5 @@ Trên Project, issue cha và epic mang **tổng** của các việc con. Cộng 
 | YCC_TRACE, TRACE_SEARCH, TRC-1 | [#10 — Truy xuất nguồn gốc](https://github.com/anhlm-3565/product-b-lab5/issues/10) | Chỉ gạo và bò là truy xuất theo luật |
 | Kiến trúc mục 8 (N1 đến N13), mục 9 (AC1 đến AC22) | [#11 — Kiểm thử hệ thống và phi chức năng](https://github.com/anhlm-3565/product-b-lab5/issues/11) | Kiểm thử ghép, tải, bảo mật, khôi phục |
 | `source-map.md`: 41 màn hình chưa thiết kế chi tiết | [#12 — Thiết kế phần còn lại](https://github.com/anhlm-3565/product-b-lab5/issues/12) | 39 màn hình ở đây, 2 màn hình giờ lái ở epic #7. Chỉ có việc viết thiết kế, chưa có việc code |
+
+11 ADR và 6 file cơ sở dữ liệu đi vào nhiều epic, xem [task-breakdown.md](./task-breakdown.md) mục 2.

@@ -28,6 +28,7 @@
 | Cả bộ tài liệu, lần 1 | Một agent khác, không thấy phần giải thích của người viết | 15 lỗi. Nặng nhất: báo cáo tiến độ để khách hiểu là khách làm trễ mốc, trong khi tính lại lịch thì số ngày lùi là do đội | Tính lại từng nguyên nhân bằng script, viết lại báo cáo; sửa ngày nghỉ, câu so với LAB-1, trích dẫn sai mục |
 | Cả bộ tài liệu, lần 2 | Agent soát của `tkm:review-doc` | 8 lỗi nặng, 9 lỗi nhẹ. Đáng kể: điều kiện của mốc M-02 đòi bộ ca luật giờ lái, trong khi việc đó xong sau mốc 3 ngày; DLV-4 xếp nhầm epic; ngưỡng "3 ngày" tính lỏng | Sửa hết, trừ một chỗ giữ có chủ ý: cột chênh lệch của progress.md dùng dự báo, vì cách tính của skill chỉ thấy việc đã quá hạn |
 | Trước khi đưa lên GitHub | PL | Duyệt nội dung và việc đưa repo, Project lên công khai theo đề | Đưa lên GitHub |
+| Sau khi đưa lên GitHub | **PL** yêu cầu soát lại, AI đối chiếu từng câu của đề | Bảng chỗ hở dùng cách xử lý ngoài 4 cách đề cho; ADR và file cơ sở dữ liệu chưa có trong bảng spec → issue; Project ẩn cột SWP và giờ | Sửa cả ba, mở lại bằng cửa sổ ẩn danh |
 
 PL không chấm lại từng việc ngoài các issue mẫu.
 

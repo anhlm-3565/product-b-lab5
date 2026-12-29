@@ -1,5 +1,7 @@
 # Báo cáo tiến độ Sprint 1
 
+**Iteration trên Project:** [Sprint 1](https://github.com/users/anhlm-3565/projects/1/views/2) · **Khoảng thời gian giả lập:** 04/01/2027 đến 15/01/2027 · **Bản gửi khách:** [báo cáo tuần tiếng Nhật](./project/01_management/reports/2027-01-15-weekly-report.md)
+
 > Số liệu giả lập cho bài LAB-5. Trạng thái khớp với GitHub Project.
 >
 > **SWP** là điểm đo độ lớn của việc, không phải giờ. **BE, FE, INF, QA, BrSE** là vai trò: lập trình phía máy chủ, giao diện, hạ tầng, kiểm thử, kỹ sư cầu nối.

@@ -1,7 +1,7 @@
 {
  "repo": "https://github.com/anhlm-3565/product-b-lab5",
  "project": "https://github.com/users/anhlm-3565/projects/1",
- "checked": "Repo và Project **công khai**. Đã mở thử khi không đăng nhập ngày 29/12/2026: repo, issue, file HTML và Project đều xem được. Báo cáo HTML thì tải về rồi mở bằng trình duyệt, vì GitHub chỉ hiện mã nguồn. Repo LAB-1 đến LAB-4 là repo riêng tư, người chấm cần được mời; người khác sẽ thấy lỗi 404.",
+ "checked": "Repo và Project **công khai**. Đã mở thử bằng cửa sổ ẩn danh ngày 29/12/2026: repo và Project (tab Backlog, Sprint 1) đều xem được mà không cần đăng nhập. Báo cáo HTML thì tải về rồi mở bằng trình duyệt, vì GitHub chỉ hiện mã nguồn. Repo LAB-1 đến LAB-4 là repo riêng tư, người chấm cần được mời; người khác sẽ thấy lỗi 404.",
  "wrote": "246 issue, 246 mục trên Project. Đọc lại ngày 29/12/2026: 181 việc, 790 SWP, 3.707 giờ, 0 chỗ lệch so với dữ liệu gốc",
  "batchMin": "3,9",
  "batchMax": "6,5",
