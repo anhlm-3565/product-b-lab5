@@ -1,0 +1,4067 @@
+[
+ {
+  "no": 1,
+  "title": "Nền tảng, hạ tầng và đăng nhập",
+  "body": "Môi trường AWS, cơ sở dữ liệu, lớp API chung, đăng nhập và khung giao diện mà mọi epic khác dùng.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 146,
+  "hours": 697,
+  "sprint": 11,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 2,
+  "title": "Dữ liệu gốc, hợp đồng và duyệt hai người",
+  "body": "Phiên bản có ngày hiệu lực, người lập khác người duyệt, hợp đồng giao hàng theo từng khách và SKU.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 52,
+  "hours": 255.5,
+  "sprint": 9,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 3,
+  "title": "Nhập hàng",
+  "body": "Kiểm từng dòng hàng khi nhà cung cấp giao, tạo lô bất biến, cách ly hàng không đạt.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 38,
+  "hours": 190,
+  "sprint": 9,
+  "who": "PL",
+  "status": "Todo"
+ },
+ {
+  "no": 4,
+  "title": "Bộ luật lô và phân bổ",
+  "body": "Năm bước loại lô theo đúng thứ tự, chọn FEFO rồi FIFO, giữ hàng đủ hoặc không giữ.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 56,
+  "hours": 271,
+  "sprint": 13,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 5,
+  "title": "Lấy hàng và kiểm xuất",
+  "body": "Quét đúng lô, kiểm lại luật và nhiệt độ trước khi chất xe (cổng 2).\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 22,
+  "hours": 110,
+  "sprint": 13,
+  "who": "PL",
+  "status": "Todo"
+ },
+ {
+  "no": 6,
+  "title": "Lập tuyến giao hàng",
+  "body": "Gom dòng đơn thành tuyến, lấy thời gian chạy, sửa và công bố bản tuyến. Phần luật giờ lái nằm riêng ở epic Giới hạn giờ lái.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 38,
+  "hours": 190,
+  "sprint": 11,
+  "who": "PL",
+  "status": "Todo"
+ },
+ {
+  "no": 7,
+  "title": "Giới hạn giờ lái xe tải từ 2024",
+  "body": "Tách riêng khỏi lập tuyến: bộ luật giờ lái, chặn công bố, kiểm lại lúc xuất phát, giờ công thực tế và dữ liệu giờ công cũ.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 80,
+  "hours": 441.5,
+  "sprint": 11,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 8,
+  "title": "Giao hàng và POD",
+  "body": "Tài xế xuất phát, ghi hành trình và bằng chứng giao, kể cả khi mất mạng.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 86,
+  "hours": 416,
+  "sprint": 16,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 9,
+  "title": "Nhiệt độ và hồ sơ sai lệch",
+  "body": "Nạp file máy ghi nhiệt, tìm lô bị ảnh hưởng, xử lý hồ sơ trong hạn.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 43,
+  "hours": 210.5,
+  "sprint": 14,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 10,
+  "title": "Truy xuất nguồn gốc",
+  "body": "Tra xuôi và ngược; chỉ gạo và thịt bò là theo luật, hàng khác theo lô nội bộ.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 12,
+  "hours": 60,
+  "sprint": 12,
+  "who": "PL",
+  "status": "Todo"
+ },
+ {
+  "no": 11,
+  "title": "Kiểm thử hệ thống và phi chức năng",
+  "body": "Chạy luồng đầu cuối, quyền, tải, bảo mật, khôi phục trước UAT.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 96,
+  "hours": 442,
+  "sprint": 16,
+  "who": "PL",
+  "status": "Todo"
+ },
+ {
+  "no": 12,
+  "title": "Thiết kế phần còn lại",
+  "body": "41 màn hình LAB-4 chưa thiết kế chi tiết. Hai màn hình về giờ lái nằm ở epic Giới hạn giờ lái; 39 màn hình còn lại ở đây. Chưa chia việc code.\n",
+  "parent": null,
+  "labels": [
+   "epic"
+  ],
+  "level": "Epic",
+  "swp": 121,
+  "hours": 423.5,
+  "sprint": 10,
+  "who": "PL",
+  "status": "In Progress"
+ },
+ {
+  "no": 13,
+  "title": "Dựng tài khoản AWS và mạng cho 4 môi trường",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 3.6\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 14,
+  "hours": 63,
+  "sprint": 2,
+  "who": "INF-A",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 14,
+  "title": "Dựng tài khoản, quyền và nơi giữ khóa cho 4 môi trường",
+  "body": "**Phạm vi**\n- Mỗi môi trường dev, test, UAT, production một tài khoản, quyền truy cập theo vai trò\n- Nơi giữ khóa bí mật; nơi lưu trạng thái Terraform\n\n**Xong khi**\n- [ ] Không có khóa bí mật nào trong repo\n\n**Spec LAB-4:** Kiến trúc 3.6\n",
+  "parent": 13,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 1,
+  "who": "INF-A",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 15,
+  "title": "Dựng mạng hai vùng sẵn sàng bằng Terraform",
+  "body": "**Phạm vi**\n- Mạng ở ap-northeast-1, hai vùng sẵn sàng, dùng chung một mẫu cho 4 môi trường\n\n**Xong khi**\n- [ ] Dựng lại dev từ mã Terraform, không thao tác tay\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #14\n",
+  "parent": 13,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 27,
+  "sprint": 2,
+  "who": "INF-A",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 16,
+  "title": "Dựng dịch vụ chạy ứng dụng và lưu dữ liệu",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #13\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 18,
+  "hours": 81,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 17,
+  "title": "Dựng Aurora PostgreSQL, Redis và S3",
+  "body": "**Phạm vi**\n- Aurora PostgreSQL 16 một ghi một đọc, khôi phục theo thời điểm\n- Redis 7 cho phiên và cache; S3 mã hóa KMS, bật phiên bản\n\n**Xong khi**\n- [ ] Ứng dụng ở dev kết nối được cả ba dịch vụ\n- [ ] Tắt Redis thì dữ liệu tồn kho không sai\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #13\n",
+  "parent": 16,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 2,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 18,
+  "title": "Dựng ECS và ALB cho API, worker",
+  "body": "**Phạm vi**\n- API từ 2 task, worker từ 1 task, tự tăng theo CPU; kiểm tra sức khỏe của ALB\n\n**Xong khi**\n- [ ] Phát hành bản mới không làm gián đoạn yêu cầu đang chạy\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #17\n",
+  "parent": 16,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 3,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 19,
+  "title": "Dựng CloudFront, WAF và chứng chỉ TLS",
+  "body": "**Phạm vi**\n- CloudFront trước ứng dụng web và API, bộ luật WAF, chứng chỉ TLS tự gia hạn\n\n**Xong khi**\n- [ ] Truy cập thẳng vào ALB từ ngoài bị chặn\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #18\n",
+  "parent": 16,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 20,
+  "title": "Dựng CI/CD với cổng kiểm thử luật",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 3.6, 8 (N7, N10)\n\n**Cần xong trước:** #18\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 58.5,
+  "sprint": 5,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 21,
+  "title": "Dựng build, kiểm thử và quét thư viện trong CI",
+  "body": "**Phạm vi**\n- GitHub Actions: build, chạy kiểm thử, quét thư viện\n\n**Xong khi**\n- [ ] Một ca kiểm thử luật hỏng thì không phát hành được\n\n**Spec LAB-4:** Kiến trúc 8 (N7, N10)\n",
+  "parent": 20,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 13.5,
+  "sprint": 4,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 22,
+  "title": "Dựng phát hành, người duyệt và quay lại bản trước",
+  "body": "**Phạm vi**\n- Phát hành dev và test tự động, bước người duyệt trước production, migration chạy trước mã mới\n\n**Xong khi**\n- [ ] Quay lại bản trước bằng một thao tác\n\n**Spec LAB-4:** Kiến trúc 3.6\n\n**Cần xong trước:** #21\n",
+  "parent": 20,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 10,
+  "hours": 45,
+  "sprint": 5,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 23,
+  "title": "Dựng cơ sở dữ liệu đích",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** target-schema.sql, 6 file *_DB.md\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 20,
+  "hours": 96.5,
+  "sprint": 7,
+  "who": "BE-A",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 24,
+  "title": "Viết migration cho các bảng nghiệp vụ và khóa ngoại",
+  "body": "**Phạm vi**\n- Tách target-schema.sql thành các bước migration theo 6 nhóm bảng, chạy được trên Postgres ở máy\n\n**Xong khi**\n- [ ] Chạy từ cơ sở dữ liệu trống ra đúng 57 bảng và 121 khóa ngoại\n\n**Spec LAB-4:** target-schema.sql\n",
+  "parent": 23,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 1,
+  "who": "BE-A",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 25,
+  "title": "Viết migration cho luật cấm sửa và tài khoản dọn dữ liệu",
+  "body": "**Phạm vi**\n- Trigger chỉ-ghi-thêm, ràng buộc người lập khác người duyệt, tài khoản yuki_purge\n\n**Xong khi**\n- [ ] Sửa hạn trong bảng lots bị từ chối (AC18)\n\n**Spec LAB-4:** target-schema.sql\n\n**Cần xong trước:** #24\n",
+  "parent": 23,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 3,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 26,
+  "title": "Viết phân vùng theo tháng cho bảng nhiệt độ",
+  "body": "**Phạm vi**\n- Phân vùng temp_readings theo tháng, phân vùng mặc định cho dòng nằm ngoài\n\n**Xong khi**\n- [ ] Ghi số đo của hai tháng thì vào đúng hai phân vùng\n\n**Spec LAB-4:** target-schema.sql, Kiến trúc 5 (EV8)\n\n**Cần xong trước:** #24\n",
+  "parent": 23,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 2,
+  "hours": 10,
+  "sprint": 7,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 27,
+  "title": "Tạo dữ liệu biên cho hạn dùng, nhiệt độ và truy xuất",
+  "body": "**Phạm vi**\n- Dữ liệu giả cho hai loại hạn, 3 dải nhiệt, gạo, bò; nạp và xóa lại được ở dev và test\n\n**Xong khi**\n- [ ] Đủ dữ liệu cho các kịch bản nhập, phân bổ, xuất, nhiệt độ\n- [ ] Không có tên người hay dữ liệu thật\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Cần xong trước:** #24, #25\n",
+  "parent": 23,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 18,
+  "sprint": 4,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 28,
+  "title": "Tạo dữ liệu biên cho giao hàng và tuyến sát giới hạn giờ",
+  "body": "**Phạm vi**\n- Hai điều kiện giao, tuyến và tài xế sát từng giới hạn giờ lái\n\n**Xong khi**\n- [ ] Đủ dữ liệu cho các kịch bản lập tuyến và giao hàng còn lại của AC1 đến AC22\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Cần xong trước:** #27\n",
+  "parent": 23,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 13.5,
+  "sprint": 4,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 29,
+  "title": "Viết lớp API dùng chung",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** api-conventions, error-codes, log-convention\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 18,
+  "hours": 90,
+  "sprint": 7,
+  "who": "BE-B",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 30,
+  "title": "Viết định dạng lỗi, kiểm đầu vào và mã theo dõi",
+  "body": "**Phạm vi**\n- Khung NestJS, định dạng lỗi chung, câu lỗi tiếng Nhật theo bảng mã\n- X-Correlation-Id đi qua log, trace và audit\n\n**Xong khi**\n- [ ] Mọi lỗi trả đúng dạng và mã HTTP của quy ước\n\n**Spec LAB-4:** api-conventions, error-codes\n",
+  "parent": 29,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 1,
+  "who": "BE-B",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 31,
+  "title": "Viết chống gửi trùng",
+  "body": "**Phạm vi**\n- Lưu Idempotency-Key cùng transaction, trả lại đúng phản hồi lần đầu trong 48 giờ, so request_hash\n\n**Xong khi**\n- [ ] Gửi lại cùng khóa cho kết quả cũ, khác nội dung trả E-COM-005\n- [ ] Hai yêu cầu cùng khóa chạy đồng thời chỉ ghi một lần\n\n**Spec LAB-4:** api-conventions quy ước 6\n\n**Cần xong trước:** #30, #24\n",
+  "parent": 29,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 4,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 32,
+  "title": "Viết chống ghi đè và chờ khóa có hạn",
+  "body": "**Phạm vi**\n- So row_version, chờ khóa quá 3 giây trả 503\n\n**Xong khi**\n- [ ] Hai người sửa cùng bản ghi thì người sau nhận lỗi, không mất dữ liệu của người trước\n\n**Spec LAB-4:** api-conventions quy ước 7\n\n**Cần xong trước:** #30, #24\n",
+  "parent": 29,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 5,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 33,
+  "title": "Viết hàm ghi nhật ký kiểm toán",
+  "body": "**Phạm vi**\n- Hàm ghi audit_events trong cùng transaction với việc nghiệp vụ\n\n**Xong khi**\n- [ ] audit_events không sửa, không xóa được bằng tài khoản ứng dụng\n\n**Spec LAB-4:** ADR-0011, log-convention\n\n**Cần xong trước:** #30, #24, #25\n",
+  "parent": 29,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 5,
+  "sprint": 6,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 34,
+  "title": "Viết hàng đợi outbox và worker",
+  "body": "**Phạm vi**\n- Worker đọc outbox_messages, thử lại 5 lần giãn cách 1, 2, 4, 8, 16 phút, ghi dead_at khi hết lượt\n\n**Xong khi**\n- [ ] Worker dừng giữa chừng rồi chạy lại không mất việc\n\n**Spec LAB-4:** Kiến trúc 5, log-convention\n\n**Cần xong trước:** #33\n",
+  "parent": 29,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 7,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 35,
+  "title": "Làm đăng nhập và phân quyền phía máy chủ",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 7, api-conventions Xác thực\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 20,
+  "hours": 100,
+  "sprint": 9,
+  "who": "BE-B",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 36,
+  "title": "Nối đăng nhập OIDC và phiên trong Redis",
+  "body": "**Phạm vi**\n- Đăng nhập OIDC, phiên trong Redis, cookie sid; IdP lỗi thì phiên đang mở vẫn dùng được\n\n**Xong khi**\n- [ ] Hết phiên trả 401, đăng nhập lại quay về đúng chỗ\n- [ ] IdP tắt: người đang mở phiên làm tiếp, người mới thấy M_11\n\n**Spec LAB-4:** Kiến trúc 7, EV6\n\n**Cần xong trước:** #30\n",
+  "parent": 35,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 1,
+  "who": "BE-B",
+  "status": "In Review",
+  "closed": false
+ },
+ {
+  "no": 37,
+  "title": "Viết chống CSRF và bắt buộc MFA theo vai trò",
+  "body": "**Phạm vi**\n- X-CSRF-Token cho mọi yêu cầu ghi; yêu cầu MFA cho quality, master, admin\n\n**Xong khi**\n- [ ] Yêu cầu ghi thiếu mã bị từ chối; vai trò cần MFA mà chưa có thì không vào được\n\n**Spec LAB-4:** Kiến trúc 7\n\n**Cần xong trước:** #36\n",
+  "parent": 35,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 38,
+  "title": "Viết kiểm quyền theo danh mục 30 API",
+  "body": "**Phạm vi**\n- Guard đọc vai trò từ api-list, quyền gộp khi một người có nhiều vai trò\n- Ghi auth.denied vào nhật ký\n\n**Xong khi**\n- [ ] API gọi sai vai trò trả E-COM-003\n\n**Spec LAB-4:** api-list, common-spec 4\n\n**Cần xong trước:** #36\n",
+  "parent": 35,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 2,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 39,
+  "title": "Kiểm chứng chỉ thiết bị của điện thoại tài xế",
+  "body": "**Phạm vi**\n- Đọc và kiểm chứng chỉ do MDM cấp, danh sách thiết bị được phép\n\n**Xong khi**\n- [ ] Điện thoại không có chứng chỉ không gọi được API nào của tài xế\n\n**Spec LAB-4:** api-conventions Xác thực, N8\n\n**Cần xong trước:** #36\n",
+  "parent": 35,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 2,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 40,
+  "title": "Viết phiên 12 giờ và gắn mã thiết bị cho tài xế",
+  "body": "**Phạm vi**\n- Phiên 12 giờ cho tài xế; gắn device_code vào sự kiện và POD\n\n**Xong khi**\n- [ ] Sự kiện nào của tài xế cũng biết gửi từ thiết bị nào\n\n**Spec LAB-4:** api-conventions Xác thực, N8\n\n**Cần xong trước:** #39\n",
+  "parent": 35,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 2,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 41,
+  "title": "Dựng khung giao diện React PWA",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** common-spec, wireframe chung\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 65,
+  "sprint": 3,
+  "who": "FE-A",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 42,
+  "title": "Dựng khung màn hình, menu theo vai trò và chữ dùng chung",
+  "body": "**Phạm vi**\n- Khung PC 1440, tablet 1024, điện thoại 390; menu theo ma trận quyền; chữ tiếng Nhật và giờ JST tập trung một chỗ\n\n**Xong khi**\n- [ ] Mỗi vai trò chỉ thấy đúng menu của mình\n\n**Spec LAB-4:** common-spec 1, 4\n",
+  "parent": 41,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 1,
+  "who": "FE-A",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 43,
+  "title": "Dựng bộ thành phần giao diện dùng chung",
+  "body": "**Phạm vi**\n- Bảng, nút, badge, form, hộp thoại\n\n**Xong khi**\n- [ ] Bộ thành phần khớp wireframe, dùng được bằng bàn phím\n\n**Spec LAB-4:** wireframe chung\n\n**Cần xong trước:** #42\n",
+  "parent": 41,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 3,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 44,
+  "title": "Viết lớp gọi API và hành vi lỗi chung",
+  "body": "**Phạm vi**\n- Khóa nút khi ghi, giữ Idempotency-Key khi thử lại, xử lý 401, 403, 409, 503\n- Đánh dấu ô sai, giữ dữ liệu đã nhập, báo mất mạng\n\n**Xong khi**\n- [ ] Mỗi hành vi ở common-spec mục 2 có một ca kiểm thử\n\n**Spec LAB-4:** common-spec 2, error-codes\n\n**Cần xong trước:** #42\n",
+  "parent": 41,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 1,
+  "who": "FE-A",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 45,
+  "title": "Làm API tải file bằng chứng lên và xuống",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** DLV-4, api-list\n\n**Cần xong trước:** #31, #32\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 10,
+  "hours": 50,
+  "sprint": 8,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 46,
+  "title": "Viết API tải file lên S3 (DLV-4)",
+  "body": "**Phạm vi**\n- Nhận ảnh, chữ ký, PDF, CSV tối đa 10 MB; kiểm loại file, tính SHA-256\n- Ghi S3 và bảng files\n\n**Xong khi**\n- [ ] File quá cỡ hoặc sai loại trả E-COM-001\n- [ ] Tải lại cùng file không tạo hai bản ghi\n\n**Spec LAB-4:** DLV-4\n\n**Cần xong trước:** #31, #32, #17\n",
+  "parent": 45,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 47,
+  "title": "Viết hợp đồng và code API xem file bằng chứng",
+  "body": "**Phạm vi**\n- Viết hợp đồng API tải file về theo quyền, sau đó code\n- Không cho mở thẳng S3, ghi nhật ký mỗi lần xem dữ liệu cá nhân\n\n**Xong khi**\n- [ ] Vai trò không có quyền xem chữ ký hoặc ảnh thì bị từ chối\n\n**Spec LAB-4:** api-list (phần chưa viết hợp đồng)\n\n**Cần xong trước:** #46\n",
+  "parent": 45,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 8,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 48,
+  "title": "Dựng log, trace và cảnh báo vận hành",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 8 (N4, N6), 10\n\n**Cần xong trước:** #18, #30\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 11,
+  "hours": 49.5,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 49,
+  "title": "Thu log, trace và dựng bảng theo dõi",
+  "body": "**Phạm vi**\n- Thu log, trace theo correlation_id; bảng theo dõi API, DB, hàng đợi\n\n**Xong khi**\n- [ ] Tra được một yêu cầu từ đầu tới cuối bằng một mã\n\n**Spec LAB-4:** Kiến trúc 8 (N6), 10\n",
+  "parent": 48,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 4,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 50,
+  "title": "Đặt cảnh báo và gọi người trực",
+  "body": "**Phạm vi**\n- Cảnh báo 5xx quá 1%, p95 ghi quá 3 giây, có dead_at\n\n**Xong khi**\n- [ ] Tạo lỗi giả thì cảnh báo tới người trực\n\n**Spec LAB-4:** Kiến trúc 8 (N4), 10\n\n**Cần xong trước:** #49\n",
+  "parent": 48,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 13.5,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 51,
+  "title": "Viết việc nền hằng ngày EV8",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 5 (EV8), IMPORT_READINGS\n\n**Cần xong trước:** #34, #26\n",
+  "parent": 1,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 11,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 52,
+  "title": "Chuyển phiên bản hết hạn và giữ đủ phân vùng",
+  "body": "**Phạm vi**\n- Chuyển phiên bản hết hạn sang retired, giữ đủ phân vùng cho 12 tháng tới\n\n**Xong khi**\n- [ ] Dòng nằm ở phân vùng mặc định được chuyển đúng tháng\n\n**Spec LAB-4:** Kiến trúc 5 (EV8), IMPORT_READINGS\n",
+  "parent": 51,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 7,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 53,
+  "title": "Dọn khóa chống trùng, outbox và file không ai trỏ tới",
+  "body": "**Phạm vi**\n- Xóa idempotency_keys quá 48 giờ, outbox đã xong quá 30 ngày, file không ai trỏ tới sau 24 giờ\n\n**Xong khi**\n- [ ] Chạy hai lần liên tiếp thì lần sau không đổi gì (AC22)\n\n**Spec LAB-4:** Kiến trúc 5 (EV8)\n\n**Cần xong trước:** #52\n",
+  "parent": 51,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 11,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 54,
+  "title": "Làm rõ người duyệt phía khách và 3 chỗ hở của form",
+  "body": "**Phạm vi**\n- Hỏi khách ai duyệt thiết kế; chốt nội bộ chỗ ghi duyệt và subtype của tài liệu\n\n**Xong khi**\n- [ ] Có câu trả lời ghi vào tài liệu kiến trúc, đổi trạng thái hai câu hỏi\n\n**Spec LAB-4:** Q-L4-08, Q-L4-15\n",
+  "parent": 1,
+  "labels": [
+   "lam-ro"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 3.5,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 55,
+  "title": "Viết API đọc hợp đồng (MST-1, MST-2)",
+  "body": "**Phạm vi**\n- Danh sách hợp đồng đang hiệu lực, các phiên bản của một hợp đồng\n- Số dòng đơn đang giữ theo bản cũ\n\n**Xong khi**\n- [ ] Tra theo ngày quá khứ ra đúng phiên bản lúc đó\n\n**Spec LAB-4:** MST-1, MST-2\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #38\n",
+  "parent": 2,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 3,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 56,
+  "title": "Viết API lập phiên bản hợp đồng (MST-3)",
+  "body": "**Phạm vi**\n- Lập bản mới, gửi duyệt, chặn khi đang có bản chờ duyệt\n- Kiểm quy tắc 1/3, 1/2, theo nhãn và allow_past_best_before\n\n**Xong khi**\n- [ ] Bản mới chưa ảnh hưởng đơn hàng cho tới khi được duyệt\n\n**Spec LAB-4:** MST-3\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #55\n",
+  "parent": 2,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 4,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 57,
+  "title": "Viết xử lý duyệt APPROVE_VERSION (MST-4)",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** APPROVE_VERSION, ADR-0006\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #56\n",
+  "parent": 2,
+  "labels": [
+   "nhom",
+   "cua-so-giao"
+  ],
+  "level": "Nhóm",
+  "swp": 17,
+  "hours": 85,
+  "sprint": 7,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 58,
+  "title": "Kiểm quyền duyệt và chặn tự duyệt",
+  "body": "**Phạm vi**\n- Chọn vai trò được duyệt theo từng loại yêu cầu, chặn người lập tự duyệt\n\n**Xong khi**\n- [ ] Người lập bấm duyệt nhận E-COM-009 (AC12)\n\n**Spec LAB-4:** APPROVE_VERSION 4.1\n\n**Cần xong trước:** #56\n",
+  "parent": 57,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 4,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 59,
+  "title": "Khóa yêu cầu và ghi từ chối kèm lý do",
+  "body": "**Phạm vi**\n- Khóa yêu cầu và bản gốc đúng thứ tự, ghi từ chối kèm lý do\n\n**Xong khi**\n- [ ] Hai người cùng quyết định một yêu cầu thì chỉ một người thành công\n\n**Spec LAB-4:** APPROVE_VERSION 4.2\n\n**Cần xong trước:** #58\n",
+  "parent": 57,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 4,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 60,
+  "title": "Duyệt phiên bản và đặt khoảng hiệu lực",
+  "body": "**Phạm vi**\n- Đặt khoảng hiệu lực cho bản mới và bản cũ, chép snapshot vào bảng hiện hành\n\n**Xong khi**\n- [ ] Không có hai phiên bản cùng hiệu lực trong một ngày\n\n**Spec LAB-4:** APPROVE_VERSION 4.3\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #58, #59\n",
+  "parent": 57,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 5,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 61,
+  "title": "Mở dòng đơn đang chờ khi hợp đồng đã chốt",
+  "body": "**Phạm vi**\n- Dòng đơn ở business_review chuyển validated khi hợp đồng đã chốt quy tắc\n\n**Xong khi**\n- [ ] Dòng đơn của khách khác không bị đổi\n\n**Spec LAB-4:** APPROVE_VERSION 4.4\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #60\n",
+  "parent": 57,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 5,
+  "sprint": 5,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 62,
+  "title": "Quyết định chênh lệch số lượng nhập",
+  "body": "**Phạm vi**\n- Duyệt thì giữ tồn; từ chối thì chuyển phần còn trong kho sang cách ly\n- Trả dòng đơn đang giữ lô bị từ chối\n\n**Xong khi**\n- [ ] 16 ca kiểm thử của APPROVE_VERSION liên quan chênh lệch đều đạt\n\n**Spec LAB-4:** APPROVE_VERSION 4.5\n\n**Cần xong trước:** #58, #59, #77\n",
+  "parent": 57,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 7,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 63,
+  "title": "Làm màn hình hợp đồng khách và SKU",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_AGREEMENT\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #44\n",
+  "parent": 2,
+  "labels": [
+   "nhom",
+   "cua-so-giao"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 45,
+  "sprint": 5,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 64,
+  "title": "Danh sách hợp đồng và lịch sử phiên bản",
+  "body": "**Phạm vi**\n- Tìm, lọc, chọn hợp đồng, xem các bản và khoảng hiệu lực\n- Ghi rõ quy tắc 1/3, 1/2 là tập quán thương mại, không phải luật\n\n**Xong khi**\n- [ ] Khớp wireframe ở 5 trạng thái\n\n**Spec LAB-4:** YCC_AGREEMENT A đến C\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #44\n",
+  "parent": 63,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 2,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 65,
+  "title": "Form lập bản mới, so với bản cũ và duyệt",
+  "body": "**Phạm vi**\n- Nhập quy tắc, ngày hiệu lực, lý do; xem trước ngày hạn chót theo quy tắc\n- Người duyệt xem khác biệt, duyệt hoặc từ chối\n\n**Xong khi**\n- [ ] Người lập không thấy nút duyệt của bản mình lập\n\n**Spec LAB-4:** YCC_AGREEMENT D, E\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #64, #60\n",
+  "parent": 63,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 5,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 66,
+  "title": "Nạp dữ liệu gốc ban đầu bằng script có người duyệt",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** MASTER_DB, PREMISE LAB-5 dòng S2\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #24\n",
+  "parent": 2,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 45,
+  "sprint": 8,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 67,
+  "title": "Viết khung nạp có người lập, người duyệt và chạy lại được",
+  "body": "**Phạm vi**\n- Đọc file, kiểm dữ liệu, ghi người lập, người duyệt và nhật ký cho mỗi lần nạp\n\n**Xong khi**\n- [ ] Chạy lại không sinh bản trùng\n\n**Spec LAB-4:** PREMISE LAB-5 dòng S2\n",
+  "parent": 66,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 8,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 68,
+  "title": "Nạp SKU, đối tác, vị trí, xe, tài xế và ngưỡng nhiệt",
+  "body": "**Phạm vi**\n- SKU, khách, nhà cung cấp, vị trí, xe, tài xế, máy ghi, 3 dải nhiệt, bộ bằng chứng\n\n**Xong khi**\n- [ ] Môi trường mới có đủ dữ liệu để chạy 8 màn hình cốt lõi\n\n**Spec LAB-4:** MASTER_DB, PREMISE LAB-5 dòng S2\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #67\n",
+  "parent": 66,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 8,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 69,
+  "title": "Viết hàm quy mã khách cũ về mã hiện hành",
+  "body": "**Phạm vi**\n- Tra customer_code_aliases, dùng chung cho phân bổ, xuất phát, POD\n- Chặn vòng lặp mã và mã trỏ tới khách đã ngừng\n\n**Xong khi**\n- [ ] Khách đổi mã vẫn giữ nguyên mốc so đảo hạn\n\n**Spec LAB-4:** MASTER_DB, PREMISE LAB-4 P3\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #24\n",
+  "parent": 2,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 2,
+  "hours": 10,
+  "sprint": 2,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 70,
+  "title": "Viết hợp đồng và code API danh sách yêu cầu chờ duyệt",
+  "body": "**Phạm vi**\n- Danh sách yêu cầu chờ duyệt theo vai trò, lọc theo loại, kèm đường dẫn tới bản ghi\n\n**Xong khi**\n- [ ] quality mở được dòng chênh lệch mà không cần biết trước số phiếu\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION mục 6, api-list\n\n**Cần xong trước:** #58\n",
+  "parent": 2,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 71,
+  "title": "Làm rõ 4 câu hỏi về hạn dùng và hợp đồng với khách",
+  "body": "**Phạm vi**\n- Đảo hạn có ai được bỏ qua không; đổi quy tắc thì đơn cũ theo bản nào; số ngày cảnh báo; cách tính 1/3 và 1/2\n\n**Xong khi**\n- [ ] Bốn câu có trả lời bằng văn bản hoặc được khách đồng ý giữ giả định\n\n**Spec LAB-4:** Q-L4-01, Q-L4-11, Q-L4-17, Q-L4-18\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2\n",
+  "parent": 2,
+  "labels": [
+   "lam-ro",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 72,
+  "title": "Viết API mở phiếu, xem phiếu và lấy quy tắc SKU",
+  "body": "**Phạm vi**\n- Mở phiếu theo chuyến giao, chặn trùng số phiếu, xem các dòng đã kiểm\n- Trả dải nhiệt, loại hạn, trường truy xuất của SKU theo ngày\n\n**Xong khi**\n- [ ] Đúng mọi ca phản hồi trong ba file API\n\n**Spec LAB-4:** RCV-1, RCV-2, RCV-4\n\n**Cần xong trước:** #38, #24\n",
+  "parent": 3,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 5,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 73,
+  "title": "Viết xử lý ghi dòng nhập RECEIVE_LINE (RCV-3)",
+  "body": "Gồm 4 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** RECEIVE_LINE\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Truy xuất gạo và bò\n\n**Cần xong trước:** #72\n",
+  "parent": 3,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "loai-han",
+   "truy-xuat"
+  ],
+  "level": "Nhóm",
+  "swp": 16,
+  "hours": 80,
+  "sprint": 7,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 74,
+  "title": "Kiểm quy tắc nhập theo loại hạn và nhóm truy xuất",
+  "body": "**Phạm vi**\n- Bắt đúng loại hạn của SKU; bò cần mã đúng 10 chữ số, gạo cần xuất xứ và mã giao dịch\n- SKU khác chỉ cần lô nội bộ\n\n**Xong khi**\n- [ ] Mã bò 9 chữ số trả E-RCV-002, không tạo lô (AC11)\n\n**Spec LAB-4:** RECEIVE_LINE 4.1 đến 4.3\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Truy xuất gạo và bò\n\n**Cần xong trước:** #72\n",
+  "parent": 73,
+  "labels": [
+   "code",
+   "loai-han",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 5,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 75,
+  "title": "So nhiệt độ, chia phần đạt và phần cách ly",
+  "body": "**Phạm vi**\n- So nhiệt độ đo với dải của SKU theo phiên bản đang hiệu lực, gồm cả hai đầu\n- Ngoài dải thì cách ly và mở hồ sơ sai lệch\n\n**Xong khi**\n- [ ] 5,0°C đạt và 5,1°C bị cách ly với hàng mát\n\n**Spec LAB-4:** RECEIVE_LINE 4.4\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #74\n",
+  "parent": 73,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 6,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 76,
+  "title": "Ghi dòng phiếu, lô bất biến và tồn kho",
+  "body": "**Phạm vi**\n- Trong một transaction: dòng phiếu, lô, tồn, di chuyển, nhật ký\n\n**Xong khi**\n- [ ] Lỗi giữa chừng thì không còn dữ liệu dở dang\n\n**Spec LAB-4:** RECEIVE_LINE 4.5\n\n**Cần xong trước:** #75\n",
+  "parent": 73,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 77,
+  "title": "Ghi chênh lệch chờ duyệt và chống gửi trùng khi nhập",
+  "body": "**Phạm vi**\n- Mở yêu cầu duyệt khi số lượng lệch, dùng lại lớp chống gửi trùng\n\n**Xong khi**\n- [ ] 19 ca kiểm thử của RECEIVE_LINE đều đạt\n\n**Spec LAB-4:** RECEIVE_LINE 4.5\n\n**Cần xong trước:** #76\n",
+  "parent": 73,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 7,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 78,
+  "title": "Làm màn hình kiểm nhập trên tablet",
+  "body": "Gồm 4 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Truy xuất gạo và bò\n\n**Cần xong trước:** #44\n",
+  "parent": 3,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "loai-han",
+   "truy-xuat"
+  ],
+  "level": "Nhóm",
+  "swp": 15,
+  "hours": 75,
+  "sprint": 7,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 79,
+  "title": "Mở phiếu và khung ba bước",
+  "body": "**Phạm vi**\n- Tìm hoặc mở phiếu, nhà cung cấp, giờ tới, thanh bước\n\n**Xong khi**\n- [ ] Nút cao từ 48 px, dùng được khi đeo găng\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION A, B\n\n**Cần xong trước:** #44\n",
+  "parent": 78,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 2,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 80,
+  "title": "Form kiểm một dòng hàng: ô nhập đổi theo SKU",
+  "body": "**Phạm vi**\n- Quét mã, nhãn hạn đổi theo loại hạn, ô riêng cho bò và gạo; kiểm ngay tại ô\n\n**Xong khi**\n- [ ] Mỗi loại SKU chỉ hiện đúng các ô cần nhập\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION C\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Truy xuất gạo và bò\n\n**Cần xong trước:** #79, #76\n",
+  "parent": 78,
+  "labels": [
+   "code",
+   "loai-han",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 7,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 81,
+  "title": "Form kiểm một dòng hàng: nhiệt độ, ảnh và dải tạm",
+  "body": "**Phạm vi**\n- Nhập nhiệt độ, chụp ảnh, chọn dải nhiệt tạm; giữ dữ liệu khi lỗi\n\n**Xong khi**\n- [ ] Gửi lỗi rồi gửi lại không phải nhập lại từ đầu\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION C\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #80, #46\n",
+  "parent": 78,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 7,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 82,
+  "title": "Kết quả tạo lô, cách ly và duyệt chênh lệch",
+  "body": "**Phạm vi**\n- Hiện lô vừa tạo, lý do cách ly, dòng chờ duyệt cho quality\n\n**Xong khi**\n- [ ] Người ghi dòng không tự duyệt được chênh lệch của mình\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION D đến F\n\n**Cần xong trước:** #80, #81, #62\n",
+  "parent": 78,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 7,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 83,
+  "title": "Viết hợp đồng và code API xác nhận xong phiếu nhập",
+  "body": "**Phạm vi**\n- Chuyển phiếu từ open sang confirmed, kiểm còn dòng chờ duyệt không\n\n**Xong khi**\n- [ ] Phiếu đã xác nhận không nhận thêm dòng, trả E-COM-008\n\n**Spec LAB-4:** YCC_RECEIVING_INSPECTION mục 6, api-list\n\n**Cần xong trước:** #77\n",
+  "parent": 3,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 84,
+  "title": "Viết bộ luật lô EVALUATE_LOT",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** EVALUATE_LOT, ADR-0002, ADR-0003\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2\n",
+  "parent": 4,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao"
+  ],
+  "level": "Nhóm",
+  "swp": 15,
+  "hours": 72.5,
+  "sprint": 2,
+  "who": "BE-C",
+  "status": "In Progress",
+  "closed": false
+ },
+ {
+  "no": 85,
+  "title": "Tách nhánh 消費期限 và 賞味期限",
+  "body": "**Phạm vi**\n- 消費期限: hạn bằng hoặc trước ngày muộn hơn của hôm nay và ngày giao thì chặn cứng\n- 賞味期限: chỉ cảnh báo theo alert_days, không chặn ở bước 1\n\n**Xong khi**\n- [ ] Ca 1 đến 4 và ca 20 của EVALUATE_LOT đạt\n\n**Spec LAB-4:** EVALUATE_LOT 4.1, 4.2, 4.6\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限\n",
+  "parent": 84,
+  "labels": [
+   "code",
+   "loai-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 1,
+  "who": "BE-C",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 86,
+  "title": "Loại lô lệch nhiệt và lô cách ly",
+  "body": "**Phạm vi**\n- Loại khi có hồ sơ sai lệch mở, vị trí khác dải nhiệt của SKU, đang cách ly\n\n**Xong khi**\n- [ ] Ca 5 đến 7 đạt, đúng một lý do cho mỗi lô\n\n**Spec LAB-4:** EVALUATE_LOT 4.3\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #85\n",
+  "parent": 84,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 5,
+  "sprint": 1,
+  "who": "BE-C",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 87,
+  "title": "Tính cửa sổ giao 1/3 và 1/2 theo hợp đồng",
+  "body": "**Phạm vi**\n- Hạn chót từ ngày sản xuất, bỏ phần lẻ, so với ngày muộn hơn của hôm nay và ngày giao\n- Quy tắc theo nhãn và cờ allow_past_best_before\n\n**Xong khi**\n- [ ] Ca 8 đến 14 và 22 đến 24 đạt\n\n**Spec LAB-4:** EVALUATE_LOT 4.4\n\n**Ràng buộc đặc thù:** Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #85\n",
+  "parent": 84,
+  "labels": [
+   "code",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 1,
+  "who": "BE-C",
+  "status": "In Review",
+  "closed": false
+ },
+ {
+  "no": 88,
+  "title": "Kiểm đảo hạn theo lịch sử từng khách",
+  "body": "**Phạm vi**\n- So với lô khách đã nhận gần nhất cùng SKU và với đơn giao sớm hơn đang trên đường\n- Bỏ các lần giao đã đảo, hạn bằng nhau thì đạt\n\n**Xong khi**\n- [ ] Ca 15 đến 19 đạt; khách khác không bị ảnh hưởng (AC3)\n\n**Spec LAB-4:** EVALUATE_LOT 4.5, ADR-0004\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #85\n",
+  "parent": 84,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 1,
+  "who": "BE-C",
+  "status": "Done",
+  "closed": true
+ },
+ {
+  "no": 89,
+  "title": "Đưa 24 ca của bộ luật lô vào CI",
+  "body": "**Phạm vi**\n- Tự động hóa cả 24 ca, thêm ca giao nhau giữa các bước\n\n**Xong khi**\n- [ ] Sửa một dấu so sánh trong luật thì có ca báo hỏng\n\n**Spec LAB-4:** EVALUATE_LOT 5, N7\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #86, #87, #88\n",
+  "parent": 84,
+  "labels": [
+   "kiem-thu",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 2,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 90,
+  "title": "Viết xử lý phân bổ ALLOCATE_ORDER (ALC-1)",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** ALLOCATE_ORDER, ADR-0005\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #88\n",
+  "parent": 4,
+  "labels": [
+   "nhom",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 45,
+  "sprint": 6,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 91,
+  "title": "Khóa dữ liệu và nạp đầu vào cho bộ luật",
+  "body": "**Phạm vi**\n- Khóa theo cặp khách và SKU, dòng đơn, tồn kho đúng thứ tự chung\n- Đọc mốc đảo hạn sau khi đã khóa\n\n**Xong khi**\n- [ ] Hai yêu cầu cùng khách và SKU không đọc mốc cũ\n\n**Spec LAB-4:** ALLOCATE_ORDER 4.1, 4.2\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #88, #31, #32, #69\n",
+  "parent": 90,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 5,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 92,
+  "title": "Chọn lô FEFO, FIFO và giữ đủ hoặc không giữ",
+  "body": "**Phạm vi**\n- Xếp lô đạt theo hạn rồi ngày nhập, giữ nhiều lô cho một dòng\n- Thiếu hàng thì không giữ phần nào, ghi số thiếu và lý do từng lô\n\n**Xong khi**\n- [ ] Cần 160, còn 120: E-ALC-001 với short_qty 40 (AC15)\n\n**Spec LAB-4:** ALLOCATE_ORDER 4.3 đến 4.5\n\n**Cần xong trước:** #91\n",
+  "parent": 90,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 93,
+  "title": "Viết API đọc dòng đơn và căn cứ phân bổ",
+  "body": "**Phạm vi**\n- Danh sách dòng đơn có lọc, phân trang; các lần phán định và căn cứ\n\n**Xong khi**\n- [ ] Mỗi lô bị loại trả đúng con số đã dùng để so\n\n**Spec LAB-4:** ORD-1, ALC-2\n\n**Cần xong trước:** #30, #24\n",
+  "parent": 4,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 2,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 94,
+  "title": "Làm màn hình phân bổ",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_ALLOCATION\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #44\n",
+  "parent": 4,
+  "labels": [
+   "nhom",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 6,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 95,
+  "title": "Danh sách dòng đơn và bộ lọc",
+  "body": "**Phạm vi**\n- Danh sách bên trái, lọc theo trạng thái, khách, ngày giao\n- Dòng chưa chốt hợp đồng có đường dẫn sang hợp đồng\n\n**Xong khi**\n- [ ] Giữ vị trí danh sách khi xem nhiều dòng liên tiếp\n\n**Spec LAB-4:** YCC_ALLOCATION A, B\n\n**Cần xong trước:** #44\n",
+  "parent": 94,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 2,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 96,
+  "title": "Chạy phân bổ và xem căn cứ 5 bước từng lô",
+  "body": "**Phạm vi**\n- Hiện 5 bước của từng lô, lý do loại, số đã so, cảnh báo sắp hết hạn\n- Trạng thái thiếu hàng, xung đột dữ liệu, xem lại lần chạy cũ\n\n**Xong khi**\n- [ ] Người dùng thấy ngày nào so với ngày nào khi bị chặn đảo hạn\n\n**Spec LAB-4:** YCC_ALLOCATION C đến F\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2\n\n**Cần xong trước:** #95, #92\n",
+  "parent": 94,
+  "labels": [
+   "code",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 97,
+  "title": "Cho trả phân bổ và hủy dòng đơn",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** common-spec 5, ALLOCATE_ORDER, PREMISE LAB-5 dòng S5\n\n**Cần xong trước:** #92\n",
+  "parent": 4,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 35.5,
+  "sprint": 13,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 98,
+  "title": "Viết hợp đồng API trả phân bổ và hủy dòng đơn",
+  "body": "**Phạm vi**\n- Điều kiện trạng thái, lý do bắt buộc, ảnh hưởng tới tuyến đang chứa dòng đơn\n\n**Xong khi**\n- [ ] PL duyệt hợp đồng trước khi code\n\n**Spec LAB-4:** common-spec 5, api-list\n",
+  "parent": 97,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 6,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 99,
+  "title": "Code API trả phân bổ và hủy dòng đơn",
+  "body": "**Phạm vi**\n- Trả hàng đang giữ về tồn, chuyển trạng thái, ghi nhật ký, thêm nút trên màn hình phân bổ\n\n**Xong khi**\n- [ ] Trả xong thì tồn còn trống tăng đúng bằng số đã giữ\n\n**Spec LAB-4:** common-spec 5\n\n**Cần xong trước:** #98, #92\n",
+  "parent": 97,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 13,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 100,
+  "title": "Kiểm thử phân bổ đồng thời trên Postgres thật",
+  "body": "**Phạm vi**\n- Nhiều phiên cùng tranh một lô, cùng khách khác lô, chờ khóa quá 3 giây\n\n**Xong khi**\n- [ ] 0 lần giữ quá số tồn trong 1.000 lượt chạy song song\n\n**Spec LAB-4:** ADR-0005, ALLOCATE_ORDER\n\n**Cần xong trước:** #92\n",
+  "parent": 4,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 18,
+  "sprint": 6,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 101,
+  "title": "Nạp lịch sử giao 3 năm làm mốc đảo hạn",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** PREMISE LAB-4 mục 4, ORDER_DB\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #24, #69, #243\n",
+  "parent": 4,
+  "labels": [
+   "nhom",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 45,
+  "sprint": 3,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 102,
+  "title": "Chuyển file lịch sử giao, quy mã khách và SKU",
+  "body": "**Phạm vi**\n- Chuyển file lịch sử giao sang accepted_deliveries nguồn MIGRATION, liệt kê dòng không ghép được\n\n**Xong khi**\n- [ ] Mỗi cặp khách và SKU có đúng mốc gần nhất như file nguồn\n\n**Spec LAB-4:** PREMISE LAB-4 mục 4, ORDER_DB\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n",
+  "parent": 101,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 2,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 103,
+  "title": "Đối chiếu số dòng và khóa chạy thật khi chưa nạp xong",
+  "body": "**Phạm vi**\n- Đối chiếu số dòng và mốc với file nguồn, báo cáo phần lệch\n\n**Xong khi**\n- [ ] Chưa nạp xong thì không bật cho chạy thật\n\n**Spec LAB-4:** PREMISE LAB-4 mục 4\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #102\n",
+  "parent": 101,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 3,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 104,
+  "title": "Viết API đối chiếu khi lấy hàng (OUT-1)",
+  "body": "**Phạm vi**\n- So SKU, lô, số lượng quét với phân bổ; đủ mọi phân bổ thì dòng đơn sang picked\n\n**Xong khi**\n- [ ] Quét sai lô trả đúng mã lỗi và không đổi tồn\n\n**Spec LAB-4:** OUT-1\n\n**Cần xong trước:** #92\n",
+  "parent": 5,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 6,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 105,
+  "title": "Viết xử lý kiểm xuất OUTBOUND_CHECK (OUT-2)",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** OUTBOUND_CHECK\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Cấm đảo hạn\n\n**Cần xong trước:** #104\n",
+  "parent": 5,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 65,
+  "sprint": 13,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 106,
+  "title": "Kiểm xe, chạy lại 5 bước và trả hàng khi không đạt",
+  "body": "**Phạm vi**\n- Xe phải khớp tuyến; gọi lại bộ luật ở cổng OUTBOUND\n- Không đạt thì trả cả dòng đơn về validated, dùng chung hàm releaseOrderLine\n\n**Xong khi**\n- [ ] Khách vừa nhận lô mới hơn: E-OUT-003, dòng đơn về validated (AC4)\n\n**Spec LAB-4:** OUTBOUND_CHECK 4.1 đến 4.3\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n\n**Cần xong trước:** #104, #88\n",
+  "parent": 105,
+  "labels": [
+   "code",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 107,
+  "title": "Kiểm nhiệt độ hàng và cách ly phần đã lấy",
+  "body": "**Phạm vi**\n- Nhiệt độ hàng ngoài dải thì mở hoặc nối hồ sơ sai lệch, chỉ cách ly phần đã lấy\n\n**Xong khi**\n- [ ] Phần chưa lấy của cùng lô không bị chuyển vị trí\n\n**Spec LAB-4:** OUTBOUND_CHECK 4.4\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #106, #186\n",
+  "parent": 105,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 13,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 108,
+  "title": "Kiểm nhiệt độ xe và ghi kết quả đạt",
+  "body": "**Phạm vi**\n- Xe ngoài dải thì giữ picked để kiểm lại; đạt thì sang loaded, ghi số seal\n\n**Xong khi**\n- [ ] Kiểm lại với xe đúng thì qua được, không phải phân bổ lại\n\n**Spec LAB-4:** OUTBOUND_CHECK 4.5, 4.6\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #106\n",
+  "parent": 105,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 109,
+  "title": "Làm màn hình lấy hàng và kiểm xuất trên tablet",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_OUTBOUND_CHECK\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, Cấm đảo hạn\n\n**Cần xong trước:** #44\n",
+  "parent": 5,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 9,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 110,
+  "title": "Quét lấy hàng theo từng phân bổ",
+  "body": "**Phạm vi**\n- Quét GS1-128 và QR, đếm số đã lấy, báo sai lô ngay\n\n**Xong khi**\n- [ ] Dùng được với máy quét và nhập tay khi mã hỏng\n\n**Spec LAB-4:** YCC_OUTBOUND_CHECK A đến C\n\n**Cần xong trước:** #44\n",
+  "parent": 109,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 1,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 111,
+  "title": "Kiểm trước khi chất xe và xử lý không đạt",
+  "body": "**Phạm vi**\n- Nhập nhiệt độ hàng, xe, seal; hiện lý do không đạt và việc phải làm tiếp\n\n**Xong khi**\n- [ ] Mỗi kết quả không đạt có hướng dẫn bước kế tiếp\n\n**Spec LAB-4:** YCC_OUTBOUND_CHECK D đến G\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, Cấm đảo hạn\n\n**Cần xong trước:** #110, #108\n",
+  "parent": 109,
+  "labels": [
+   "code",
+   "3-dai-nhiet",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "FE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 112,
+  "title": "Viết API danh sách tuyến và dòng đơn chưa xếp (RTE-1)",
+  "body": "**Phạm vi**\n- Tuyến theo ngày, dòng đơn chưa xếp, số POD lệch cần xử lý\n\n**Xong khi**\n- [ ] Trả đúng ngày theo JST\n\n**Spec LAB-4:** RTE-1\n\n**Cần xong trước:** #38\n",
+  "parent": 6,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 2,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 113,
+  "title": "Viết API tạo tuyến nháp (RTE-2)",
+  "body": "**Phạm vi**\n- Ghi routes và route_stops, kiểm ngày giao, dải nhiệt của xe, dòng đơn đã ở tuyến khác\n- Tính thời gian từng chặng có điểm nghỉ\n\n**Xong khi**\n- [ ] Mỗi dòng đơn sai trả một lỗi E-RTE-005 kèm lý do\n\n**Spec LAB-4:** RTE-2\n\n**Cần xong trước:** #112, #115\n",
+  "parent": 6,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 2,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 114,
+  "title": "Viết API sửa và hủy tuyến (RTE-3)",
+  "body": "**Phạm vi**\n- Tuyến đã công bố phải có lý do; sửa thì quay về created\n- Tính lại giờ kế hoạch của tài xế cũ khi đổi hoặc hủy\n\n**Xong khi**\n- [ ] Sửa bản đã công bố không có lý do trả E-RTE-002 (AC8)\n\n**Spec LAB-4:** RTE-3\n\n**Cần xong trước:** #113\n",
+  "parent": 6,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 11,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 115,
+  "title": "Nối dịch vụ bản đồ và lưu thời gian chạy 24 giờ",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** EV2, RTE-4\n\n**Cần xong trước:** #30, #24\n",
+  "parent": 6,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 2,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 116,
+  "title": "Gọi dịch vụ bản đồ có giới hạn chờ và thử lại",
+  "body": "**Phạm vi**\n- Gọi ngoài transaction, chờ tối đa 5 giây, thử lại 2 lần\n\n**Xong khi**\n- [ ] Bản đồ không trả lời thì yêu cầu của người dùng không bị treo\n\n**Spec LAB-4:** EV2\n",
+  "parent": 115,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 1,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 117,
+  "title": "Lưu thời gian chạy 24 giờ và nhập tay",
+  "body": "**Phạm vi**\n- Lưu travel_times, dùng lại trong 24 giờ; cho nhập tay và ghi nguồn MANUAL\n\n**Xong khi**\n- [ ] Bản đồ lỗi thì dùng số cũ chưa quá 24 giờ và báo rõ chặng cũ\n\n**Spec LAB-4:** EV2, RTE-4\n\n**Cần xong trước:** #116\n",
+  "parent": 115,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 2,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 118,
+  "title": "Viết xử lý công bố PUBLISH_ROUTE (RTE-5)",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** PUBLISH_ROUTE\n\n**Cần xong trước:** #113\n",
+  "parent": 6,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 45,
+  "sprint": 6,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 119,
+  "title": "Khóa tài xế, xe, dòng đơn và kiểm điều kiện",
+  "body": "**Phạm vi**\n- Khóa đúng thứ tự, kiểm lại dòng đơn, kiểm thời gian chạy còn trong 24 giờ\n\n**Xong khi**\n- [ ] Đúng 24 giờ đạt, thêm 1 giây trả E-RTE-003\n\n**Spec LAB-4:** PUBLISH_ROUTE 4.1 đến 4.3\n\n**Cần xong trước:** #113\n",
+  "parent": 118,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 5,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 120,
+  "title": "Ghi bản công bố và lịch sử phiên bản",
+  "body": "**Phạm vi**\n- Tăng version, ghi route_versions kèm snapshot và quy định đã dùng, API xem lịch sử RTE-6\n\n**Xong khi**\n- [ ] Bản cũ vẫn xem được với quy định cũ\n\n**Spec LAB-4:** PUBLISH_ROUTE 4.5 (No 1, 2, 5), RTE-6\n\n**Cần xong trước:** #119, #134\n",
+  "parent": 118,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 6,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 121,
+  "title": "Làm màn hình lập tuyến",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_ROUTE_PLAN\n\n**Cần xong trước:** #44\n",
+  "parent": 6,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 6,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 122,
+  "title": "Xếp dòng đơn thành điểm dừng, chọn xe và tài xế",
+  "body": "**Phạm vi**\n- Danh sách chưa xếp, thêm, đổi thứ tự, thêm điểm nghỉ, giờ xuất phát, thời gian chạy nhập tay\n\n**Xong khi**\n- [ ] Xếp được bằng bàn phím, không bắt buộc kéo thả\n\n**Spec LAB-4:** YCC_ROUTE_PLAN A đến C, G, H\n\n**Cần xong trước:** #44\n",
+  "parent": 121,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 4,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 123,
+  "title": "Công bố, sửa có lý do và lịch sử bản",
+  "body": "**Phạm vi**\n- Nút công bố, hộp nhập lý do, danh sách phiên bản\n\n**Xong khi**\n- [ ] Tuyến đang sửa báo rõ tài xế chưa xuất phát được\n\n**Spec LAB-4:** YCC_ROUTE_PLAN E, F\n\n**Cần xong trước:** #122, #120\n",
+  "parent": 121,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 6,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 124,
+  "title": "Đối chiếu lại quy định và làm rõ 5 câu hỏi giờ lái với khách",
+  "body": "**Phạm vi**\n- Đối chiếu 12 giới hạn với văn bản và Q&A của Bộ Lao động Nhật\n- Hỏi thỏa ước lao động, dỡ hàng có tính nghỉ không, phút trước và sau ca, cách tính làm thêm, hạn xuất phát trễ\n\n**Xong khi**\n- [ ] Khách xác nhận bằng văn bản từng giới hạn hoặc đồng ý giữ giả định\n\n**Spec LAB-4:** Q-L4-02, Q-L4-03, Q-L4-09, Q-L4-12, Q-L4-20, ADR-0007\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n",
+  "parent": 7,
+  "labels": [
+   "lam-ro",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 21,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Blocked",
+  "closed": false
+ },
+ {
+  "no": 125,
+  "title": "Nạp phiên bản quy định giờ lái đầu tiên",
+  "body": "**Phạm vi**\n- Script nạp một dòng driver_rules kèm nguồn, ngày hiệu lực, ngày kiểm, người lập và người duyệt là planner\n- Kiểm không trùng khoảng hiệu lực\n\n**Xong khi**\n- [ ] Có dòng này thì công bố được tuyến; thiếu thì trả E-RTE-004\n\n**Spec LAB-4:** MASTER_DB driver_rules, PREMISE LAB-5 dòng S2\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #24, #25, #124\n",
+  "parent": 7,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 6,
+  "sprint": 4,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 126,
+  "title": "Viết bộ luật giờ lái DriverRuleEngine",
+  "body": "Gồm 6 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** EVALUATE_ROUTE, ADR-0002, ADR-0007\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n",
+  "parent": 7,
+  "labels": [
+   "nhom",
+   "gio-lai-2024"
+  ],
+  "level": "Nhóm",
+  "swp": 17,
+  "hours": 100,
+  "sprint": 11,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 127,
+  "title": "Dựng thanh thời gian, chia ca và tính ngày công",
+  "body": "**Phạm vi**\n- Đoạn lái, giao, nghỉ, trước và sau ca; ca mới khi nghỉ từ 540 phút\n- Một công thức dùng cho cả kế hoạch và thực tế, xử lý tuyến qua nửa đêm\n\n**Xong khi**\n- [ ] Ca T19 và T20 đạt: nghỉ 540 là hai ca, 539 là một ca\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.2\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n",
+  "parent": 126,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 4,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 128,
+  "title": "Kiểm lái liên tục 4 giờ và nghỉ cộng dồn 30 phút",
+  "body": "**Phạm vi**\n- Cộng dồn các lần nghỉ từ 10 phút, dỡ hàng không tính là nghỉ, cộng cả chuyến trước cùng ca\n- Khoảng giờ vi phạm và gợi ý chỗ nghỉ\n\n**Xong khi**\n- [ ] Ca T1 đến T5 và T12 đạt\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.3\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127\n",
+  "parent": 126,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 10,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 129,
+  "title": "Kiểm trùng tuyến, 拘束時間 và nghỉ giữa ca",
+  "body": "**Phạm vi**\n- Trên 15 giờ là vi phạm, trên 13 giờ là cảnh báo, đếm ngày quá 14 giờ trong tuần\n- Nghỉ dưới 9 giờ là vi phạm, dưới 11 giờ là cảnh báo; trùng tài xế hoặc xe\n\n**Xong khi**\n- [ ] Ca T6, T13 đến T15, T18 và T21 đạt\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.4\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127\n",
+  "parent": 126,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 10,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 130,
+  "title": "Kiểm lái bình quân 2 ngày",
+  "body": "**Phạm vi**\n- Vi phạm khi cả cặp hôm trước và cặp hôm sau vượt 18 giờ, một cặp thì cảnh báo\n- Xét cả ngày bên cạnh vì tuyến mới có thể làm ngày đó vi phạm\n\n**Xong khi**\n- [ ] Ca T7 đến T9 và kịch bản AC6 đạt\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.5\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127\n",
+  "parent": 126,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 2,
+  "hours": 12,
+  "sprint": 10,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 131,
+  "title": "Kiểm lũy kế 2 tuần, tháng, năm và 960 giờ làm thêm",
+  "body": "**Phạm vi**\n- 88 giờ lái mỗi kỳ 2 tuần, 284 giờ một tháng, 3.300 giờ và 960 giờ làm thêm một năm\n- Tính cả ngày tương lai đã công bố\n\n**Xong khi**\n- [ ] Ca T10, T11 và T16 đạt: vượt 1 phút là vi phạm\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.6\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127\n",
+  "parent": 126,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 7,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 132,
+  "title": "Đưa 21 ca giờ lái vào CI và thêm ca tới hạn",
+  "body": "**Phạm vi**\n- Tự động hóa T1 đến T21, thêm ca đổi quy định giữa tháng và ca qua năm mới\n\n**Xong khi**\n- [ ] Mỗi giới hạn có ca đúng bằng và ca vượt 1 phút\n\n**Spec LAB-4:** EVALUATE_ROUTE 5, N7\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #128, #129, #130, #131\n",
+  "parent": 126,
+  "labels": [
+   "kiem-thu",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 16,
+  "sprint": 11,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 133,
+  "title": "Viết API kiểm giờ lái (RTE-4)",
+  "body": "**Phạm vi**\n- Nạp quy định theo ngày chạy, tuyến khác, ngày công cả năm, bất khả kháng đã duyệt\n- Lấy lại thời gian chạy quá 24 giờ, lưu kết quả kiểm và nhật ký\n\n**Xong khi**\n- [ ] ACTUAL thắng PLAN, PLAN thắng MIGRATION khi cùng một ngày\n\n**Spec LAB-4:** EVALUATE_ROUTE 4.1, 4.7, RTE-4\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #125, #127, #113, #115\n",
+  "parent": 7,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 30,
+  "sprint": 4,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 134,
+  "title": "Chặn công bố tuyến vi phạm và ghi giờ kế hoạch",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** PUBLISH_ROUTE 4.4, 4.5 (No 3, 4)\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #133, #119\n",
+  "parent": 7,
+  "labels": [
+   "nhom",
+   "gio-lai-2024"
+  ],
+  "level": "Nhóm",
+  "swp": 7,
+  "hours": 42,
+  "sprint": 6,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 135,
+  "title": "Chặn công bố tuyến vi phạm giờ lái",
+  "body": "**Phạm vi**\n- Kiểm lại sau khi khóa tài xế và xe; vi phạm thì lưu kết quả, trả E-RTE-001, không vai trò nào bỏ qua\n\n**Xong khi**\n- [ ] Ca P1, P2 và P6 đạt\n\n**Spec LAB-4:** PUBLISH_ROUTE 4.4\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n",
+  "parent": 134,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 24,
+  "sprint": 5,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 136,
+  "title": "Ghi giờ kế hoạch của ngày khi công bố",
+  "body": "**Phạm vi**\n- Tính lại dòng PLAN của ngày, xóa ACTUAL cũ khi thêm chuyến\n\n**Xong khi**\n- [ ] Ca P9 đạt\n\n**Spec LAB-4:** PUBLISH_ROUTE 4.5 (No 3, 4)\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #135\n",
+  "parent": 134,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 6,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 137,
+  "title": "Kiểm giờ nghỉ thật khi xe xuất phát",
+  "body": "**Phạm vi**\n- Cuối ca trước lấy từ giờ về kho thật, dùng giờ máy chủ, trả giờ sớm nhất được chạy\n- Hạn xuất phát trễ 6 giờ, chặn khi tuyến trước chưa bấm về kho\n\n**Xong khi**\n- [ ] Ca D11 đến D16 đạt; chỉnh giờ điện thoại không qua được\n\n**Spec LAB-4:** DEPART_ROUTE 4.1, 4.2\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127, #157\n",
+  "parent": 7,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 9,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 138,
+  "title": "Tính ngày công thực tế từ sự kiện của tài xế",
+  "body": "**Phạm vi**\n- Khi mọi tuyến trong ngày đã về kho thì ghi dòng ACTUAL; sự kiện tới muộn thì tính lại\n- Xử lý thiếu giờ rời điểm hoặc thiếu giờ hết nghỉ\n\n**Xong khi**\n- [ ] Sự kiện gửi trễ 3 giờ cho cùng kết quả với gửi đúng giờ\n\n**Spec LAB-4:** DLV-3 mục 5, EVALUATE_ROUTE 4.2 (No 6 đến 8)\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #127, #157\n",
+  "parent": 7,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 30,
+  "sprint": 9,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 139,
+  "title": "Hiện giờ lái trên màn hình lập tuyến",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_ROUTE_PLAN D\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #122, #133\n",
+  "parent": 7,
+  "labels": [
+   "nhom",
+   "gio-lai-2024"
+  ],
+  "level": "Nhóm",
+  "swp": 6,
+  "hours": 36,
+  "sprint": 6,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 140,
+  "title": "Vẽ thanh thời gian và tô đỏ khoảng vi phạm",
+  "body": "**Phạm vi**\n- Đoạn lái, giao, nghỉ, trước và sau ca theo phút; tô đỏ đúng khoảng máy chủ trả\n\n**Xong khi**\n- [ ] Người chỉ dùng bàn phím hoặc không phân biệt màu vẫn đọc được vi phạm\n\n**Spec LAB-4:** YCC_ROUTE_PLAN D-1 đến D-5\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #122, #133\n",
+  "parent": 139,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 4,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 141,
+  "title": "Hiện tổng giờ, phần còn lại và lý do khóa công bố",
+  "body": "**Phạm vi**\n- Bảng 拘束, lái, làm thêm so với giới hạn; danh sách vi phạm, gợi ý nghỉ, nguồn quy định\n\n**Xong khi**\n- [ ] Còn vi phạm thì nút công bố khóa và nói rõ vì sao\n\n**Spec LAB-4:** YCC_ROUTE_PLAN D-6 đến D-9\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #140, #134\n",
+  "parent": 139,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 18,
+  "sprint": 6,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 142,
+  "title": "Nạp giờ công cũ của tài xế để tính lũy kế",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** PREMISE LAB-5 dòng S1, TRANSPORT_DB driver_work_days\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #131\n",
+  "parent": 7,
+  "labels": [
+   "nhom",
+   "gio-lai-2024"
+  ],
+  "level": "Nhóm",
+  "swp": 11,
+  "hours": 60.5,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 143,
+  "title": "Viết thiết kế nạp giờ công cũ",
+  "body": "**Phạm vi**\n- Hỏi khách có bảng giờ công từ đầu năm ở dạng nào; ánh xạ sang lái, nghỉ, 拘束, làm thêm\n- Cách xử lý ngày thiếu số liệu\n\n**Xong khi**\n- [ ] PL duyệt thiết kế, có file mẫu với dữ liệu giả\n\n**Spec LAB-4:** driver_work_days basis MIGRATION\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #124\n",
+  "parent": 142,
+  "labels": [
+   "thiet-ke",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 12.5,
+  "sprint": 7,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 144,
+  "title": "Viết script nạp giờ công cũ của tài xế",
+  "body": "**Phạm vi**\n- Nạp dòng MIGRATION từ đầu năm tới ngày chuyển hệ thống; thiếu ngày nào thì liệt kê\n\n**Xong khi**\n- [ ] Chạy lại không sinh ngày công trùng\n\n**Spec LAB-4:** driver_work_days basis MIGRATION\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #143, #131\n",
+  "parent": 142,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 24,
+  "sprint": 8,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 145,
+  "title": "Đối chiếu tổng giờ cũ và cảnh báo tài xế thiếu số",
+  "body": "**Phạm vi**\n- Đối chiếu tổng tháng và năm với bảng nguồn\n\n**Xong khi**\n- [ ] Tổng của từng tài xế khớp bảng nguồn\n- [ ] Tài xế chưa có số cũ thì có cảnh báo trước khi cho công bố tuyến\n\n**Spec LAB-4:** driver_work_days basis MIGRATION\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #144\n",
+  "parent": 142,
+  "labels": [
+   "code",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 24,
+  "sprint": 8,
+  "who": "BE-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 146,
+  "title": "Viết thiết kế ghi nhận bất khả kháng",
+  "body": "**Phạm vi**\n- Màn hình, API ghi và duyệt sự kiện, bằng chứng, ai được duyệt; báo cáo tách khỏi giờ thường\n\n**Xong khi**\n- [ ] Phần trừ giờ khớp EVALUATE_ROUTE 4.1 dòng 8 và ca T15\n\n**Spec LAB-4:** F-038, SCR-036, TRANSPORT_DB unforeseen_events\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #124\n",
+  "parent": 7,
+  "labels": [
+   "thiet-ke",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 21,
+  "sprint": 5,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 147,
+  "title": "Viết thiết kế màn hình phiên bản quy định giờ lái",
+  "body": "**Phạm vi**\n- Lập bản mới, so với bản cũ, nguồn và ngày kiểm, duyệt bởi planner khác\n\n**Xong khi**\n- [ ] Đủ spec màn hình, API và ảnh wireframe theo form của LAB-4\n\n**Spec LAB-4:** F-005, SCR-006\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #124\n",
+  "parent": 7,
+  "labels": [
+   "thiet-ke",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 12.5,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 148,
+  "title": "Kiểm thử công bố đồng thời và luồng giờ lái đầu cuối",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** PUBLISH_ROUTE 5 (P3, P4), DEPART_ROUTE 5\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #134\n",
+  "parent": 7,
+  "labels": [
+   "nhom",
+   "gio-lai-2024"
+  ],
+  "level": "Nhóm",
+  "swp": 12,
+  "hours": 64.5,
+  "sprint": 11,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 149,
+  "title": "Kiểm thử hai người cùng công bố tuyến",
+  "body": "**Phạm vi**\n- Hai người công bố tuyến trùng tài xế hoặc trùng xe cùng lúc\n\n**Xong khi**\n- [ ] Chỉ một trong hai tuyến trùng được công bố\n\n**Spec LAB-4:** PUBLISH_ROUTE 5 (P3, P4)\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n",
+  "parent": 148,
+  "labels": [
+   "kiem-thu",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 21.5,
+  "sprint": 6,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 150,
+  "title": "Kiểm thử luồng giờ lái từ lập tuyến tới hôm sau",
+  "body": "**Phạm vi**\n- Lập tuyến, công bố, chạy trễ, về kho, lập tuyến hôm sau với giờ thật\n\n**Xong khi**\n- [ ] Tuyến hôm sau dùng giờ thực tế, không dùng giờ kế hoạch\n\n**Spec LAB-4:** DEPART_ROUTE 5\n\n**Ràng buộc đặc thù:** Giờ lái xe tải 2024\n\n**Cần xong trước:** #137, #138, #141\n",
+  "parent": 148,
+  "labels": [
+   "kiem-thu",
+   "gio-lai-2024"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 43,
+  "sprint": 11,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 151,
+  "title": "Viết API tuyến hôm nay của tài xế (DLV-1)",
+  "body": "**Phạm vi**\n- Chọn đúng tuyến khi có tuyến hôm qua chưa về kho, chỉ trả tuyến của chính tài xế\n\n**Xong khi**\n- [ ] Tuyến đang được sửa thì báo đang sửa, không trả bản cũ\n\n**Spec LAB-4:** DLV-1\n\n**Cần xong trước:** #39, #40, #120\n",
+  "parent": 8,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 7,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 152,
+  "title": "Viết xử lý xuất phát DEPART_ROUTE (DLV-2)",
+  "body": "Gồm 4 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** DEPART_ROUTE\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n\n**Cần xong trước:** #151\n",
+  "parent": 8,
+  "labels": [
+   "nhom",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 16,
+  "hours": 80,
+  "sprint": 10,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 153,
+  "title": "Khóa dữ liệu và chạy lại 5 bước ở cổng 3",
+  "body": "**Phạm vi**\n- Khóa theo khách và SKU, kiểm đã qua kiểm xuất, đánh giá hết mọi lô rồi mới trả lỗi\n\n**Xong khi**\n- [ ] Ca D2 đến D6 đạt\n\n**Spec LAB-4:** DEPART_ROUTE 4.3, 4.4\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n\n**Cần xong trước:** #151, #106\n",
+  "parent": 152,
+  "labels": [
+   "code",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 7,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 154,
+  "title": "Trả hàng không đạt khi xe chưa chạy được",
+  "body": "**Phạm vi**\n- Lưu phần trả hàng dù yêu cầu trả 409\n\n**Xong khi**\n- [ ] Ca D10 đạt\n\n**Spec LAB-4:** DEPART_ROUTE 4.5\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n\n**Cần xong trước:** #153\n",
+  "parent": 152,
+  "labels": [
+   "code",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 8,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 155,
+  "title": "Trừ tồn và ghi di chuyển khi xuất kho",
+  "body": "**Phạm vi**\n- Trừ tồn, ghi di chuyển SHIP cho từng phần đã chất\n\n**Xong khi**\n- [ ] Bấm hai lần chỉ trừ tồn một lần (D8)\n\n**Spec LAB-4:** DEPART_ROUTE 4.6\n\n**Cần xong trước:** #153, #154, #137\n",
+  "parent": 152,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 9,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 156,
+  "title": "Đổi trạng thái tuyến, dòng đơn và ghi sự kiện xuất phát",
+  "body": "**Phạm vi**\n- Đổi trạng thái dòng đơn và tuyến, ghi sự kiện DEPART trong cùng transaction\n\n**Xong khi**\n- [ ] Tuyến đã chạy thì không sửa được nữa\n\n**Spec LAB-4:** DEPART_ROUTE 4.6\n\n**Cần xong trước:** #155\n",
+  "parent": 152,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 10,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 157,
+  "title": "Viết API ghi hành trình và nhập hàng trả (DLV-3)",
+  "body": "**Phạm vi**\n- Nhận một loạt sự kiện đến, rời, nghỉ, về kho; một phần tử sai thì không ghi cả loạt\n- Về kho thì nhập hàng trả vào khu cách ly cùng dải nhiệt\n\n**Xong khi**\n- [ ] Gửi lại cùng loạt không sinh sự kiện trùng\n\n**Spec LAB-4:** DLV-3\n\n**Cần xong trước:** #151\n",
+  "parent": 8,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 8,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 158,
+  "title": "Viết xử lý ghi POD RECORD_POD (DLV-5)",
+  "body": "Gồm 4 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** RECORD_POD, ADR-0009\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #155, #156\n",
+  "parent": 8,
+  "labels": [
+   "nhom",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 15,
+  "hours": 75,
+  "sprint": 11,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 159,
+  "title": "Khóa, chống trùng và mã băm bằng chứng",
+  "body": "**Phạm vi**\n- Ba đường: gửi mới, gửi từ hàng đợi, sửa bằng chứng; mã băm theo RFC 8785\n\n**Xong khi**\n- [ ] Gửi mỗi POD hai lần, máy chủ vẫn có đúng 2 POD (AC10)\n\n**Spec LAB-4:** RECORD_POD 4.1\n\n**Cần xong trước:** #155, #156, #46\n",
+  "parent": 158,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 10,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 160,
+  "title": "Kiểm bằng chứng theo 車上渡し và 軒先渡し",
+  "body": "**Phạm vi**\n- Đọc danh sách bằng chứng có phiên bản; mã ngoại lệ và lý do khi khách vắng hoặc từ chối\n\n**Xong khi**\n- [ ] 軒先渡し thiếu ảnh trả E-DLV-002 (AC9)\n\n**Spec LAB-4:** RECORD_POD 4.3, A14\n\n**Cần xong trước:** #159\n",
+  "parent": 158,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 10,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 161,
+  "title": "Kiểm đảo hạn ở cổng 4 và đánh dấu POD lệch",
+  "body": "**Phạm vi**\n- POD gửi ngay thì trả số lượng vi phạm; POD từ hàng đợi thì vẫn nhận và đặt conflict\n- Kẹp giờ bàn giao, kiểm quá 8 giờ\n\n**Xong khi**\n- [ ] Hàng đã giao không bao giờ bị mất bằng chứng\n\n**Spec LAB-4:** RECORD_POD 4.2\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #159, #69\n",
+  "parent": 158,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 11,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 162,
+  "title": "Ghi POD, lịch sử giao và hàng trả",
+  "body": "**Phạm vi**\n- Ghi pods, pod_lines, accepted_deliveries theo giờ bàn giao thật, hoàn tất tuyến\n- POD tới sau khi về kho thì nhập hàng trả tại đây\n\n**Xong khi**\n- [ ] Mốc đảo hạn của khách đổi đúng theo thứ tự bàn giao\n\n**Spec LAB-4:** RECORD_POD 4.4, 4.5\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #160, #161\n",
+  "parent": 158,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 11,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 163,
+  "title": "Làm màn hình giao hàng trên điện thoại",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_DRIVER_DELIVERY\n\n**Cần xong trước:** #44\n",
+  "parent": 8,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 14,
+  "hours": 70,
+  "sprint": 12,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 164,
+  "title": "Danh sách điểm giao hôm nay và nút xuất phát",
+  "body": "**Phạm vi**\n- Danh sách điểm, nút xuất phát; lý do khi chưa được chạy và giờ sớm nhất\n\n**Xong khi**\n- [ ] Tài xế chỉ thấy tuyến của mình\n\n**Spec LAB-4:** YCC_DRIVER_DELIVERY A, B\n\n**Cần xong trước:** #44\n",
+  "parent": 163,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 2,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 165,
+  "title": "Ghi sự kiện hành trình: đến, nghỉ, về kho",
+  "body": "**Phạm vi**\n- Nút đến, nghỉ, về kho, đi kèm giờ bấm và thiết bị\n\n**Xong khi**\n- [ ] Quên bấm về kho hôm qua thì bắt nhập giờ về thật\n\n**Spec LAB-4:** YCC_DRIVER_DELIVERY C\n\n**Cần xong trước:** #164\n",
+  "parent": 163,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 2,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 166,
+  "title": "Ghi POD theo bước: số lượng, bằng chứng, xác nhận",
+  "body": "**Phạm vi**\n- Chỉ hiện bằng chứng của điều kiện đang giao; ký, chụp ảnh, chỗ đặt, mã ngoại lệ\n- Sửa bằng chứng đã gửi có lý do\n\n**Xong khi**\n- [ ] Thiếu bằng chứng thì không hoàn tất được\n\n**Spec LAB-4:** YCC_DRIVER_DELIVERY D\n\n**Cần xong trước:** #164, #165, #162\n",
+  "parent": 163,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 12,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 167,
+  "title": "Làm hàng đợi POD khi mất mạng",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** ADR-0009, YCC_DRIVER_DELIVERY E\n\n**Cần xong trước:** #166\n",
+  "parent": 8,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 12,
+  "hours": 60,
+  "sprint": 13,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 168,
+  "title": "Mã hóa và lưu POD trong máy",
+  "body": "**Phạm vi**\n- AES-GCM trong IndexedDB, khóa Web Crypto không xuất được, lưu cả ảnh và chữ ký\n\n**Xong khi**\n- [ ] Đọc thẳng IndexedDB không thấy tên người nhận hay ảnh\n- [ ] Tắt và mở lại ứng dụng không mất POD\n\n**Spec LAB-4:** ADR-0009\n\n**Cần xong trước:** #166\n",
+  "parent": 167,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 12,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 169,
+  "title": "Đồng bộ lại theo thứ tự và không sinh POD trùng",
+  "body": "**Phạm vi**\n- Gửi theo thứ tự, thử lại, tách file và POD\n\n**Xong khi**\n- [ ] Mất mạng giữa lúc gửi ảnh rồi có lại thì không sinh POD trùng\n\n**Spec LAB-4:** ADR-0009\n\n**Cần xong trước:** #168, #162\n",
+  "parent": 167,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 30,
+  "sprint": 12,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 170,
+  "title": "Màn hình POD chưa gửi và đếm ngược 8 giờ",
+  "body": "**Phạm vi**\n- Danh sách POD chưa gửi, đếm ngược 8 giờ, việc phải làm khi sắp hết giờ\n\n**Xong khi**\n- [ ] Quá hạn thì tài xế thấy rõ phải gọi ai\n\n**Spec LAB-4:** YCC_DRIVER_DELIVERY E\n\n**Cần xong trước:** #169\n",
+  "parent": 167,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 13,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 171,
+  "title": "Xử lý POD bị lệch sau khi mất mạng",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** RECORD_POD, PREMISE LAB-5 dòng S6\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #162\n",
+  "parent": 8,
+  "labels": [
+   "nhom",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 35.5,
+  "sprint": 14,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 172,
+  "title": "Viết thiết kế xử lý POD lệch và đảo lần giao",
+  "body": "**Phạm vi**\n- Người lập kế hoạch xem lý do, chấp nhận hoặc đảo; đảo cần người thứ hai duyệt\n\n**Xong khi**\n- [ ] Mỗi mã lý do lệch có cách xử lý và kết quả với mốc đảo hạn\n\n**Spec LAB-4:** api-list, RECORD_POD mục 5\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n",
+  "parent": 171,
+  "labels": [
+   "thiet-ke",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 11,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 173,
+  "title": "Code API xử lý POD lệch và đảo lần giao",
+  "body": "**Phạm vi**\n- Ghi dòng reversal, tính lại mốc, đổi trạng thái POD, nhật ký hai người\n\n**Xong khi**\n- [ ] Đảo một lần giao thì mốc lùi về lần trước đó (ca 19 của EVALUATE_LOT)\n\n**Spec LAB-4:** RECORD_POD, ORDER_DB accepted_deliveries\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #172, #162\n",
+  "parent": 171,
+  "labels": [
+   "code",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 14,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 174,
+  "title": "Kiểm thử mất mạng trên điện thoại thật",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** N5, AC10\n\n**Cần xong trước:** #169, #170\n",
+  "parent": 8,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 10,
+  "hours": 45,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 175,
+  "title": "Kiểm thử ngắt mạng ở điểm giao và gửi lại",
+  "body": "**Phạm vi**\n- Ngắt mạng ở điểm bàn giao, mất mạng giữa lúc gửi, quá 8 giờ\n\n**Xong khi**\n- [ ] 0 POD mất và 0 POD trùng\n\n**Spec LAB-4:** N5, AC10\n",
+  "parent": 174,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 14,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 176,
+  "title": "Kiểm thử máy hết pin, đầy bộ nhớ và giờ máy sai",
+  "body": "**Phạm vi**\n- Hết pin giữa lúc ghi, đầy bộ nhớ, giờ máy lệch\n\n**Xong khi**\n- [ ] 0 POD mất; giờ sai được đánh dấu\n\n**Spec LAB-4:** N5\n\n**Cần xong trước:** #175\n",
+  "parent": 174,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 177,
+  "title": "Làm rõ 3 câu hỏi về giao hàng và xuất kho với khách",
+  "body": "**Phạm vi**\n- Số seal lấy từ đâu, bằng chứng của từng điều kiện giao, đổi ngày giao ở đâu\n\n**Xong khi**\n- [ ] Ba câu có trả lời hoặc được khách đồng ý giữ giả định\n\n**Spec LAB-4:** Q-L4-04, Q-L4-06, Q-L4-13\n",
+  "parent": 8,
+  "labels": [
+   "lam-ro"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Blocked",
+  "closed": false
+ },
+ {
+  "no": 178,
+  "title": "Viết API nhận file nhiệt độ và xem trạng thái (TMP-1, TMP-2)",
+  "body": "**Phạm vi**\n- Nhận CSV, chặn trùng bằng SHA-256, trả 202, đưa vào outbox; xem lỗi từng dòng\n\n**Xong khi**\n- [ ] Nạp lại file đã xong trả kết quả cũ, file lần trước lỗi thì chạy lại\n\n**Spec LAB-4:** IMPORT_READINGS 4.1, TMP-1, TMP-2\n\n**Cần xong trước:** #46, #34, #26\n",
+  "parent": 9,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 8,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 179,
+  "title": "Viết worker nạp nhiệt độ IMPORT_READINGS",
+  "body": "Gồm 5 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** IMPORT_READINGS, ADR-0008\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #178\n",
+  "parent": 9,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 19,
+  "hours": 95,
+  "sprint": 14,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 180,
+  "title": "Đọc và kiểm từng dòng file nhiệt độ",
+  "body": "**Phạm vi**\n- Đọc từng dòng, múi giờ thiết bị, dòng sai, trùng số đo\n\n**Xong khi**\n- [ ] Dòng sai được liệt kê kèm số dòng, dòng đúng vẫn đi tiếp\n\n**Spec LAB-4:** IMPORT_READINGS 4.2, 4.3\n\n**Cần xong trước:** #178\n",
+  "parent": 179,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 9,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 181,
+  "title": "Ghi số đo theo đợt, dừng và chạy tiếp được",
+  "body": "**Phạm vi**\n- Ghi theo đợt, thử lại, dừng khi lỗi\n\n**Xong khi**\n- [ ] Dừng giữa file rồi chạy lại không sinh số đo trùng\n\n**Spec LAB-4:** IMPORT_READINGS 4.4, 4.7\n\n**Cần xong trước:** #180\n",
+  "parent": 179,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 11,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 182,
+  "title": "Chọn ngưỡng theo giờ đo và mở hồ sơ mỗi đợt vượt",
+  "body": "**Phạm vi**\n- Ngưỡng của 3 dải theo phiên bản hiệu lực lúc đo; gộp đợt liên tục, nối hồ sơ đang mở\n- Mức cao khi lệch quá 3°C, hạn xem 15 phút tính từ lúc phát hiện\n\n**Xong khi**\n- [ ] 4,5°C đo trước lúc đổi ngưỡng không mở hồ sơ (AC5)\n\n**Spec LAB-4:** IMPORT_READINGS 4.5\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #180, #181\n",
+  "parent": 179,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 12,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 183,
+  "title": "Dựng lại vị trí của lô lúc vượt ngưỡng",
+  "body": "**Phạm vi**\n- Dựng lại vị trí từ stock_movements theo khoảng thời gian vượt ngưỡng\n\n**Xong khi**\n- [ ] Lô đã rời khu trước khi nạp file vẫn được tìm ra\n\n**Spec LAB-4:** IMPORT_READINGS 4.6\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #182\n",
+  "parent": 179,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 12,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 184,
+  "title": "Cách ly lô bị ảnh hưởng và trả dòng đơn đang giữ",
+  "body": "**Phạm vi**\n- Cách ly cả lô đã chuyển đi, trả dòng đơn đang giữ về chờ phân bổ\n\n**Xong khi**\n- [ ] Lô đã rời khu trước khi nạp file vẫn bị cách ly (AC16)\n\n**Spec LAB-4:** IMPORT_READINGS 4.6\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #183, #92\n",
+  "parent": 179,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 14,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 185,
+  "title": "Viết API hàng đợi và chi tiết hồ sơ (DEV-1, DEV-2)",
+  "body": "**Phạm vi**\n- Xếp theo thời gian còn lại, chi tiết kèm lô và số đo quanh lúc vượt\n\n**Xong khi**\n- [ ] Hồ sơ quá hạn xem vẫn hiện và ghi là trễ\n\n**Spec LAB-4:** DEV-1, DEV-2\n\n**Cần xong trước:** #182\n",
+  "parent": 9,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 12,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 186,
+  "title": "Viết xử lý chuyển bước hồ sơ (DEV-3)",
+  "body": "**Phạm vi**\n- Bốn bước đúng thứ tự, nội dung bắt buộc từng bước, file bằng chứng khi đóng\n\n**Xong khi**\n- [ ] Đóng hồ sơ không tự giải phóng lô\n\n**Spec LAB-4:** ADVANCE_DEVIATION\n\n**Cần xong trước:** #185\n",
+  "parent": 9,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 12,
+  "who": "BE-C",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 187,
+  "title": "Làm màn hình cảnh báo và hồ sơ sai lệch",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** YCC_ALARM_CASE\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #44\n",
+  "parent": 9,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 10,
+  "hours": 50,
+  "sprint": 13,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 188,
+  "title": "Nạp file và hàng đợi 15 phút",
+  "body": "**Phạm vi**\n- Tải CSV, xem tiến độ và dòng lỗi; danh sách xếp theo thời gian còn lại, đếm ngược\n\n**Xong khi**\n- [ ] Cảnh báo mới hiện mà không cần tải lại trang\n\n**Spec LAB-4:** YCC_ALARM_CASE A đến C\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #44\n",
+  "parent": 187,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 2,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 189,
+  "title": "Chi tiết hồ sơ, biểu đồ nhiệt và 4 bước xử lý",
+  "body": "**Phạm vi**\n- Biểu đồ số đo với dải cho phép, danh sách lô, form từng bước\n\n**Xong khi**\n- [ ] Biểu đồ đọc được bằng bảng số khi không nhìn màu\n\n**Spec LAB-4:** YCC_ALARM_CASE D đến G\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #188, #186\n",
+  "parent": 187,
+  "labels": [
+   "code",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 13,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 190,
+  "title": "Làm rõ 4 câu hỏi về nhiệt độ và truy xuất với khách",
+  "body": "**Phạm vi**\n- Vượt bao nhiêu phút thì mở hồ sơ, mốc 15 phút, bò nhập khẩu, mức lệch cao\n\n**Xong khi**\n- [ ] Bốn câu có trả lời hoặc được khách đồng ý giữ giả định\n\n**Spec LAB-4:** Q-L4-05, Q-L4-07, Q-L4-10, Q-L4-19\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, Truy xuất gạo và bò\n",
+  "parent": 9,
+  "labels": [
+   "lam-ro",
+   "3-dai-nhiet",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Blocked",
+  "closed": false
+ },
+ {
+  "no": 191,
+  "title": "Viết xử lý tra cứu TRACE_SEARCH (TRC-1)",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** TRACE_SEARCH, ADR-0010\n\n**Ràng buộc đặc thù:** Truy xuất gạo và bò\n\n**Cần xong trước:** #76, #77, #162\n",
+  "parent": 10,
+  "labels": [
+   "nhom",
+   "truy-xuat"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 12,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 192,
+  "title": "Tìm lô theo 5 loại mã và ghép nguồn, tồn, khách nhận",
+  "body": "**Phạm vi**\n- Chuẩn hóa mã lô, SKU, nhà cung cấp, mã gạo, mã bò; ghép cả lịch sử giao cũ\n- Lô đã xuất phát chưa có POD vẫn hiện\n\n**Xong khi**\n- [ ] Đếm đúng số lượng khi một lô có cả POD và lịch sử cũ\n\n**Spec LAB-4:** TRACE_SEARCH 4.1 đến 4.5\n\n**Ràng buộc đặc thù:** Truy xuất gạo và bò\n\n**Cần xong trước:** #76, #162\n",
+  "parent": 191,
+  "labels": [
+   "code",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 25,
+  "sprint": 12,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 193,
+  "title": "Tạo index và đo với dữ liệu 3 năm",
+  "body": "**Phạm vi**\n- Bộ dữ liệu 300.000 dòng xuất và 2,5 triệu lần đo, xem kế hoạch truy vấn\n\n**Xong khi**\n- [ ] Tra dưới 60 giây ở máy chủ cỡ production\n\n**Spec LAB-4:** TRACE_SEARCH 5, N2\n\n**Ràng buộc đặc thù:** Truy xuất gạo và bò\n\n**Cần xong trước:** #192\n",
+  "parent": 191,
+  "labels": [
+   "code",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 15,
+  "sprint": 12,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 194,
+  "title": "Làm màn hình truy xuất ba cột",
+  "body": "**Phạm vi**\n- Nguồn vào, trong kho, khách nhận; chọn lô khi có nhiều kết quả; lịch sử nhiệt độ\n- Chỉ ghi 法令 với gạo và bò\n\n**Xong khi**\n- [ ] Hàng thường không bị ghi là truy xuất theo luật\n\n**Spec LAB-4:** YCC_TRACE\n\n**Ràng buộc đặc thù:** Truy xuất gạo và bò\n\n**Cần xong trước:** #44\n",
+  "parent": 10,
+  "labels": [
+   "code",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 3,
+  "who": "FE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 195,
+  "title": "Chạy tự động các kịch bản nghiệm thu của phần cốt lõi",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2, Truy xuất gạo và bò\n",
+  "parent": 11,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao",
+   "truy-xuat"
+  ],
+  "level": "Nhóm",
+  "swp": 24,
+  "hours": 108,
+  "sprint": 13,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 196,
+  "title": "Kịch bản nhập hàng, phân bổ và kiểm xuất",
+  "body": "**Phạm vi**\n- Luồng nhập, phân bổ, lấy hàng, kiểm xuất trên trình duyệt, gồm các AC liên quan\n\n**Xong khi**\n- [ ] Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, 賞味期限 / 消費期限, Cấm đảo hạn, Cửa sổ giao 1/3, 1/2, Truy xuất gạo và bò\n\n**Cần xong trước:** #111, #61\n",
+  "parent": 195,
+  "labels": [
+   "kiem-thu",
+   "3-dai-nhiet",
+   "loai-han",
+   "dao-han",
+   "cua-so-giao",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 10,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 197,
+  "title": "Kịch bản lập tuyến, giao hàng và POD",
+  "body": "**Phạm vi**\n- Lập tuyến, công bố, xuất phát, giao, ghi POD trên trình duyệt\n\n**Xong khi**\n- [ ] Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #166, #165, #196\n",
+  "parent": 195,
+  "labels": [
+   "kiem-thu",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 12,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 198,
+  "title": "Kịch bản nhiệt độ, truy xuất và việc nền",
+  "body": "**Phạm vi**\n- Nạp file nhiệt độ, xử lý hồ sơ, truy xuất, AC22. AC17 chờ màn hình giải phóng cách ly; AC20 và AC21 chờ thiết kế ở epic Thiết kế phần còn lại\n\n**Xong khi**\n- [ ] Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy\n\n**Spec LAB-4:** Kiến trúc 9\n\n**Ràng buộc đặc thù:** 3 dải nhiệt, Truy xuất gạo và bò\n\n**Cần xong trước:** #189, #194, #197\n",
+  "parent": 195,
+  "labels": [
+   "kiem-thu",
+   "3-dai-nhiet",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 13,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 199,
+  "title": "Kiểm ma trận quyền của 30 API với 9 vai trò",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** common-spec 4, N9\n\n**Cần xong trước:** #38, #192\n",
+  "parent": 11,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 58.5,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 200,
+  "title": "Viết bộ kiểm quyền sinh từ ma trận",
+  "body": "**Phạm vi**\n- Đọc ma trận quyền, gọi từng API bằng từng vai trò, chạy trong CI\n\n**Xong khi**\n- [ ] 100% ô của ma trận có ca kiểm thử\n\n**Spec LAB-4:** common-spec 4, N9\n",
+  "parent": 199,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 36,
+  "sprint": 13,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 201,
+  "title": "Kiểm không tự duyệt được việc mình lập",
+  "body": "**Phạm vi**\n- Mọi loại yêu cầu cần duyệt: người lập duyệt chính việc của mình\n\n**Xong khi**\n- [ ] Không có đường nào tự duyệt được\n\n**Spec LAB-4:** common-spec 4\n\n**Cần xong trước:** #200\n",
+  "parent": 199,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 202,
+  "title": "Kiểm thử tải 80 người dùng cùng lúc",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** N1\n\n**Cần xong trước:** #195\n",
+  "parent": 11,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 15,
+  "hours": 67.5,
+  "sprint": 15,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 203,
+  "title": "Tạo dữ liệu cỡ production và kịch bản tải",
+  "body": "**Phạm vi**\n- Dữ liệu giả cỡ production, kịch bản trộn đọc và ghi của 80 người\n\n**Xong khi**\n- [ ] Chạy lại được bằng một lệnh\n\n**Spec LAB-4:** N1\n",
+  "parent": 202,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 22.5,
+  "sprint": 14,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 204,
+  "title": "Chạy tải, tìm chỗ nghẽn và đo lại",
+  "body": "**Phạm vi**\n- Chạy, tìm chỗ nghẽn, đo lại sau khi sửa\n\n**Xong khi**\n- [ ] p95 đọc từ 2 giây, ghi từ 3 giây trở xuống\n\n**Spec LAB-4:** N1\n\n**Cần xong trước:** #203\n",
+  "parent": 202,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 10,
+  "hours": 45,
+  "sprint": 15,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 205,
+  "title": "Rà bảo mật và sửa lỗ hổng mức cao",
+  "body": "Gồm 3 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** N8, N10\n\n**Cần xong trước:** #195\n",
+  "parent": 11,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 20,
+  "hours": 100,
+  "sprint": 15,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 206,
+  "title": "Quét mã, thư viện và ứng dụng",
+  "body": "**Phạm vi**\n- Quét ba lớp, lọc báo động giả, xếp mức nghiêm trọng\n\n**Xong khi**\n- [ ] Có danh sách lỗ hổng kèm mức và người sửa\n\n**Spec LAB-4:** N8, N10\n",
+  "parent": 205,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 20,
+  "sprint": 14,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 207,
+  "title": "Rà tay đăng nhập, file và hàng đợi trong máy",
+  "body": "**Phạm vi**\n- Phiên, chứng chỉ thiết bị, tải và xem file, dữ liệu lưu trên điện thoại\n\n**Xong khi**\n- [ ] Mỗi mục có kết luận kèm bằng chứng\n\n**Spec LAB-4:** N8\n\n**Cần xong trước:** #206\n",
+  "parent": 205,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 14,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 208,
+  "title": "Sửa lỗ hổng mức nghiêm trọng và cao",
+  "body": "**Phạm vi**\n- Sửa và quét lại. Số lượng chưa biết trước, ước cho khoảng 5 lỗ hổng\n\n**Xong khi**\n- [ ] 0 lỗ hổng nghiêm trọng hoặc cao chưa xử lý\n\n**Spec LAB-4:** N8, N10\n\n**Cần xong trước:** #207\n",
+  "parent": 205,
+  "labels": [
+   "code"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 40,
+  "sprint": 15,
+  "who": "BE-B",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 209,
+  "title": "Diễn tập khôi phục dữ liệu và hệ thống",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** N3\n\n**Cần xong trước:** #18\n",
+  "parent": 11,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 14,
+  "hours": 63,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 210,
+  "title": "Diễn tập khôi phục Aurora theo thời điểm",
+  "body": "**Phạm vi**\n- Khôi phục về một thời điểm, kiểm số dòng và khóa ngoại\n\n**Xong khi**\n- [ ] Mất tối đa 15 phút dữ liệu\n\n**Spec LAB-4:** N3\n",
+  "parent": 209,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 18,
+  "sprint": 3,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 211,
+  "title": "Diễn tập dựng lại ứng dụng ở vùng dự phòng",
+  "body": "**Phạm vi**\n- Dựng lại ứng dụng và trỏ tên miền sang vùng dự phòng\n\n**Xong khi**\n- [ ] Xong trong 4 giờ, có biên bản\n\n**Spec LAB-4:** N3\n\n**Cần xong trước:** #210\n",
+  "parent": 209,
+  "labels": [
+   "ha-tang"
+  ],
+  "level": "Việc",
+  "swp": 10,
+  "hours": 45,
+  "sprint": 6,
+  "who": "INF-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 212,
+  "title": "Kiểm trợ năng, múi giờ và chữ tiếng Nhật",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** N12, N13\n\n**Cần xong trước:** #195\n",
+  "parent": 11,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 10,
+  "hours": 45,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 213,
+  "title": "Kiểm trợ năng cho 8 màn hình",
+  "body": "**Phạm vi**\n- Công cụ tự động và dùng bằng bàn phím\n\n**Xong khi**\n- [ ] 0 lỗi WCAG 2.2 mức A và AA\n\n**Spec LAB-4:** N12\n",
+  "parent": 212,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 27,
+  "sprint": 15,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 214,
+  "title": "Kiểm múi giờ và nhờ người Nhật đọc chữ",
+  "body": "**Phạm vi**\n- Thiết bị đặt sai múi giờ; người Nhật đọc chữ trên 8 màn hình\n\n**Xong khi**\n- [ ] Danh sách chữ đã sửa; giờ hiển thị luôn là JST\n\n**Spec LAB-4:** N13\n",
+  "parent": 212,
+  "labels": [
+   "kiem-thu"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 18,
+  "sprint": 16,
+  "who": "QA-A",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 215,
+  "title": "Viết thiết kế quản lý dữ liệu gốc và ngưỡng nhiệt",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** F-001 đến F-006\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 12,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 14,
+  "hours": 49,
+  "sprint": 4,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 216,
+  "title": "Thiết kế quản lý SKU, khách và nhà cung cấp",
+  "body": "**Phạm vi**\n- Spec màn hình, API, bảng: danh sách, sửa và duyệt, lịch sử; API danh mục cho ô chọn\n\n**Xong khi**\n- [ ] PL duyệt theo form của LAB-4\n\n**Spec LAB-4:** SCR-001, SCR-002\n",
+  "parent": 215,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 21,
+  "sprint": 2,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 217,
+  "title": "Thiết kế quản lý vị trí, xe, tài xế và phiên bản ngưỡng nhiệt",
+  "body": "**Phạm vi**\n- Spec màn hình, API, bảng; phiên bản ngưỡng nhiệt có người duyệt\n\n**Xong khi**\n- [ ] PL duyệt theo form của LAB-4\n\n**Spec LAB-4:** SCR-003, SCR-005\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #216\n",
+  "parent": 215,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 28,
+  "sprint": 4,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 218,
+  "title": "Viết thiết kế lịch hẹn nhập và chỉ thị cách ly",
+  "body": "**Phạm vi**\n- Hai màn hình, API và bảng lịch hẹn nhập hàng đang thiếu (F-006)\n\n**Xong khi**\n- [ ] Khớp dữ liệu lịch nhập từ ERP\n\n**Spec LAB-4:** SCR-007, SCR-011\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 6,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 219,
+  "title": "Viết thiết kế vị trí, cất hàng và di chuyển hàng",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 12,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 28,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 220,
+  "title": "Thiết kế tồn theo vị trí và cất hàng",
+  "body": "**Phạm vi**\n- Hai màn hình, API; đề xuất vị trí theo dải nhiệt và sức chứa, chặn sai dải\n\n**Xong khi**\n- [ ] PL duyệt theo form của LAB-4\n\n**Spec LAB-4:** SCR-012, SCR-013\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 219,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 4,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 221,
+  "title": "Thiết kế di chuyển hàng",
+  "body": "**Phạm vi**\n- Màn hình, API chuyển vị trí\n\n**Xong khi**\n- [ ] Mỗi lần di chuyển ghi đủ dữ liệu để dựng lại vị trí của lô\n\n**Spec LAB-4:** SCR-014\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n\n**Cần xong trước:** #220\n",
+  "parent": 219,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 222,
+  "title": "Viết thiết kế kiểm kê mù và đối chiếu",
+  "body": "**Phạm vi**\n- Hai màn hình, API, bảng phiếu kiểm kê đang thiếu (F-014), duyệt hai bước\n\n**Xong khi**\n- [ ] Người đếm không thấy số trên hệ thống\n\n**Spec LAB-4:** SCR-015, SCR-016\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 6,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 223,
+  "title": "Viết thiết kế tìm tồn kho và giải phóng cách ly",
+  "body": "**Phạm vi**\n- Hai màn hình, API đề nghị và duyệt giải phóng hoặc hủy (F-015, F-016)\n\n**Xong khi**\n- [ ] Đủ để chạy kịch bản AC17\n\n**Spec LAB-4:** SCR-017, SCR-018\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 6,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 224,
+  "title": "Viết thiết kế đơn hàng, nhiệm vụ lấy hàng và cảnh báo hạn",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n",
+  "parent": 12,
+  "labels": [
+   "nhom",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 9,
+  "hours": 31.5,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 225,
+  "title": "Thiết kế tạo dòng đơn tay và gom nhiệm vụ lấy hàng",
+  "body": "**Phạm vi**\n- Hai màn hình và API\n\n**Xong khi**\n- [ ] Có đường tạo đơn khi file ERP lỗi\n\n**Spec LAB-4:** SCR-019, SCR-024\n",
+  "parent": 224,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 14,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 226,
+  "title": "Thiết kế cảnh báo hạn và lịch sử giao theo khách",
+  "body": "**Phạm vi**\n- Hai màn hình và API: cảnh báo hạn, lịch sử giao theo khách và SKU\n\n**Xong khi**\n- [ ] PL duyệt theo form của LAB-4\n\n**Spec LAB-4:** SCR-021, SCR-022\n\n**Ràng buộc đặc thù:** 賞味期限 / 消費期限, Cấm đảo hạn\n",
+  "parent": 224,
+  "labels": [
+   "thiet-ke",
+   "loai-han",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 7,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 227,
+  "title": "Viết thiết kế trả hàng và khiếu nại",
+  "body": "**Phạm vi**\n- Hai màn hình, API, bảng khiếu nại đang thiếu (F-031), đối chiếu với POD\n\n**Xong khi**\n- [ ] Hàng trả nối được với lô và POD gốc\n\n**Spec LAB-4:** SCR-030, SCR-031\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 14,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 228,
+  "title": "Viết thiết kế nhiệt độ theo lô và hồ sơ HACCP",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 12,
+  "labels": [
+   "nhom",
+   "3-dai-nhiet"
+  ],
+  "level": "Nhóm",
+  "swp": 8,
+  "hours": 28,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 229,
+  "title": "Thiết kế dòng thời gian nhiệt độ theo lô",
+  "body": "**Phạm vi**\n- Hai màn hình và API\n\n**Xong khi**\n- [ ] Xem được nhiệt độ của một lô từ lúc nhập tới lúc giao\n\n**Spec LAB-4:** SCR-037, SCR-038\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 228,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 14,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 230,
+  "title": "Thiết kế hồ sơ HACCP hằng ngày",
+  "body": "**Phạm vi**\n- Hai màn hình, API, bảng hồ sơ HACCP còn thiếu (F-043)\n\n**Xong khi**\n- [ ] Biết được ngày nào thiếu hồ sơ nào\n\n**Spec LAB-4:** SCR-041, SCR-042\n\n**Ràng buộc đặc thù:** 3 dải nhiệt\n",
+  "parent": 228,
+  "labels": [
+   "thiet-ke",
+   "3-dai-nhiet"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 14,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 231,
+  "title": "Viết thiết kế thu hồi hàng",
+  "body": "**Phạm vi**\n- Hai màn hình, API, bảng việc phải làm của đợt thu hồi (F-049), duyệt thông báo\n\n**Xong khi**\n- [ ] Số lượng thu hồi đối chiếu được với kết quả truy xuất\n\n**Spec LAB-4:** SCR-045, SCR-046\n\n**Ràng buộc đặc thù:** Truy xuất gạo và bò\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke",
+   "truy-xuat"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 7,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 232,
+  "title": "Viết thiết kế báo cáo và xuất bằng chứng",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n",
+  "parent": 12,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 45.5,
+  "sprint": 7,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 233,
+  "title": "Thiết kế báo cáo vận hành và giờ lái",
+  "body": "**Phạm vi**\n- Màn hình, 12 báo cáo\n\n**Xong khi**\n- [ ] Có báo cáo tuân thủ giờ lái tách phần bất khả kháng\n\n**Spec LAB-4:** SCR-047\n",
+  "parent": 232,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 28,
+  "sprint": 4,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 234,
+  "title": "Thiết kế xuất kiểm toán và lưu trữ kèm SHA-256",
+  "body": "**Phạm vi**\n- Hai màn hình, luồng EV9\n\n**Xong khi**\n- [ ] Xuất hai lần cùng điều kiện cho cùng mã băm\n\n**Spec LAB-4:** SCR-048, SCR-049\n",
+  "parent": 232,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 7,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 235,
+  "title": "Viết thiết kế trao đổi file ERP, mail và màn hình theo dõi",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n\n**Cần xong trước:** #246\n",
+  "parent": 12,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 13,
+  "hours": 45.5,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 236,
+  "title": "Thiết kế ba luồng file ERP và bảng theo dõi",
+  "body": "**Phạm vi**\n- Màn hình theo dõi, bảng từng file ERP (F-054), hai luồng nhận và trả\n\n**Xong khi**\n- [ ] Đủ để chạy kịch bản AC20\n\n**Spec LAB-4:** SCR-050, EV4, EV5\n",
+  "parent": 235,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 10,
+  "hours": 35,
+  "sprint": 3,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 237,
+  "title": "Thiết kế gửi mail và địa chỉ nhận",
+  "body": "**Phạm vi**\n- Bảng địa chỉ nhận theo loại mail, luồng gửi và thử lại\n\n**Xong khi**\n- [ ] Mỗi loại mail biết gửi cho ai, lấy địa chỉ từ đâu\n\n**Spec LAB-4:** EV3\n",
+  "parent": 235,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 238,
+  "title": "Viết thiết kế đăng nhập, phân quyền và trang chủ",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** source-map\n",
+  "parent": 12,
+  "labels": [
+   "nhom"
+  ],
+  "level": "Nhóm",
+  "swp": 12,
+  "hours": 42,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 239,
+  "title": "Thiết kế đăng nhập, khóa máy dùng chung và gán vai trò",
+  "body": "**Phạm vi**\n- Ba màn hình và API: đăng nhập, tự khóa sau 5 phút, gán vai trò\n\n**Xong khi**\n- [ ] admin gán vai trò có người thứ hai duyệt\n\n**Spec LAB-4:** SCR-051, SCR-052, SCR-053\n",
+  "parent": 238,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 8,
+  "hours": 28,
+  "sprint": 5,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 240,
+  "title": "Thiết kế trang chủ và việc chờ duyệt",
+  "body": "**Phạm vi**\n- Hai màn hình và API\n\n**Xong khi**\n- [ ] Mỗi vai trò thấy đúng việc chờ của mình\n\n**Spec LAB-4:** SCR-054, SCR-060\n",
+  "parent": 238,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 4,
+  "hours": 14,
+  "sprint": 9,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 241,
+  "title": "Viết thiết kế tra nhật ký và lưu giữ dữ liệu",
+  "body": "**Phạm vi**\n- Hai màn hình, API duyệt xóa, bảng nhật ký duyệt đang thiếu (F-063), thứ tự xóa EV7\n\n**Xong khi**\n- [ ] Đủ để chạy kịch bản AC21\n\n**Spec LAB-4:** SCR-055, SCR-056, EV7\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 242,
+  "title": "Viết thiết kế di chuyển dữ liệu cũ",
+  "body": "Gồm 2 sub-issue. SWP và giờ trên Project là tổng của các sub-issue.\n\n**Spec LAB-4:** F-064 đến F-066\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n",
+  "parent": 12,
+  "labels": [
+   "nhom",
+   "dao-han"
+  ],
+  "level": "Nhóm",
+  "swp": 11,
+  "hours": 38.5,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 243,
+  "title": "Thiết kế chuyển lịch sử giao và quy mã khách cũ",
+  "body": "**Phạm vi**\n- Màn hình, bảng đối chiếu từng dòng\n\n**Xong khi**\n- [ ] Có cách nạp lịch sử giao 3 năm và quy mã khách cũ\n\n**Spec LAB-4:** SCR-057\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n",
+  "parent": 242,
+  "labels": [
+   "thiet-ke",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 6,
+  "hours": 21,
+  "sprint": 2,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 244,
+  "title": "Thiết kế chữ ký xác nhận và hai lần diễn tập",
+  "body": "**Phạm vi**\n- Màn hình, chữ ký xác nhận, quy trình hai lần diễn tập\n\n**Xong khi**\n- [ ] Biết ai xác nhận từng nhóm dữ liệu\n\n**Spec LAB-4:** SCR-058\n\n**Ràng buộc đặc thù:** Cấm đảo hạn\n\n**Cần xong trước:** #243\n",
+  "parent": 242,
+  "labels": [
+   "thiet-ke",
+   "dao-han"
+  ],
+  "level": "Việc",
+  "swp": 5,
+  "hours": 17.5,
+  "sprint": 8,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 245,
+  "title": "Viết thiết kế màn hình vận hành",
+  "body": "**Phạm vi**\n- Một màn hình: tình trạng dịch vụ, hàng đợi, sao lưu\n\n**Xong khi**\n- [ ] Người trực biết việc nào đang hỏng\n\n**Spec LAB-4:** SCR-059\n",
+  "parent": 12,
+  "labels": [
+   "thiet-ke"
+  ],
+  "level": "Việc",
+  "swp": 3,
+  "hours": 10.5,
+  "sprint": 10,
+  "who": "BRSE",
+  "status": "Todo",
+  "closed": false
+ },
+ {
+  "no": 246,
+  "title": "Làm rõ 3 câu hỏi về file và tích hợp với khách",
+  "body": "**Phạm vi**\n- Cỡ file tối đa, danh sách file ERP và cách hiểu đơn gửi lại, địa chỉ nhận mail\n\n**Xong khi**\n- [ ] Ba câu có trả lời hoặc được khách đồng ý giữ giả định\n\n**Spec LAB-4:** Q-L4-14, Q-L4-16, Q-L4-21\n",
+  "parent": 12,
+  "labels": [
+   "lam-ro"
+  ],
+  "level": "Việc",
+  "swp": 1,
+  "hours": 3.5,
+  "sprint": 1,
+  "who": "BRSE",
+  "status": "Done",
+  "closed": true
+ }
+]

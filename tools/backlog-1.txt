@@ -1,0 +1,320 @@
+@E01 | Nền tảng, hạ tầng và đăng nhập | Môi trường AWS, cơ sở dữ liệu, lớp API chung, đăng nhập và khung giao diện mà mọi epic khác dùng.
+#1.1 | Dựng tài khoản AWS và mạng cho 4 môi trường | INF-A |  |  | Kiến trúc 3.6
+#1.1a | Dựng tài khoản, quyền và nơi giữ khóa cho 4 môi trường | INF-A |  |  | Kiến trúc 3.6
+- Mỗi môi trường dev, test, UAT, production một tài khoản, quyền truy cập theo vai trò
+- Nơi giữ khóa bí mật; nơi lưu trạng thái Terraform
++ Không có khóa bí mật nào trong repo
+#1.1b | Dựng mạng hai vùng sẵn sàng bằng Terraform | INF-A |  | 1.1a | Kiến trúc 3.6
+- Mạng ở ap-northeast-1, hai vùng sẵn sàng, dùng chung một mẫu cho 4 môi trường
++ Dựng lại dev từ mã Terraform, không thao tác tay
+#1.2 | Dựng dịch vụ chạy ứng dụng và lưu dữ liệu | INF-A |  | 1.1 | Kiến trúc 3.6
+#1.2a | Dựng Aurora PostgreSQL, Redis và S3 | INF-A |  | 1.1 | Kiến trúc 3.6
+- Aurora PostgreSQL 16 một ghi một đọc, khôi phục theo thời điểm
+- Redis 7 cho phiên và cache; S3 mã hóa KMS, bật phiên bản
++ Ứng dụng ở dev kết nối được cả ba dịch vụ
++ Tắt Redis thì dữ liệu tồn kho không sai
+#1.2b | Dựng ECS và ALB cho API, worker | INF-A |  | 1.2a | Kiến trúc 3.6
+- API từ 2 task, worker từ 1 task, tự tăng theo CPU; kiểm tra sức khỏe của ALB
++ Phát hành bản mới không làm gián đoạn yêu cầu đang chạy
+#1.2c | Dựng CloudFront, WAF và chứng chỉ TLS | INF-A |  | 1.2b | Kiến trúc 3.6
+- CloudFront trước ứng dụng web và API, bộ luật WAF, chứng chỉ TLS tự gia hạn
++ Truy cập thẳng vào ALB từ ngoài bị chặn
+#1.3 | Dựng CI/CD với cổng kiểm thử luật | INF-A |  | 1.2b | Kiến trúc 3.6, 8 (N7, N10)
+#1.3a | Dựng build, kiểm thử và quét thư viện trong CI | INF-A |  |  | Kiến trúc 8 (N7, N10)
+- GitHub Actions: build, chạy kiểm thử, quét thư viện
++ Một ca kiểm thử luật hỏng thì không phát hành được
+#1.3b | Dựng phát hành, người duyệt và quay lại bản trước | INF-A |  | 1.3a | Kiến trúc 3.6
+- Phát hành dev và test tự động, bước người duyệt trước production, migration chạy trước mã mới
++ Quay lại bản trước bằng một thao tác
+#1.4 | Dựng cơ sở dữ liệu đích | BE-A |  |  | target-schema.sql, 6 file *_DB.md
+#1.4a | Viết migration cho các bảng nghiệp vụ và khóa ngoại | BE-A |  |  | target-schema.sql
+- Tách target-schema.sql thành các bước migration theo 6 nhóm bảng, chạy được trên Postgres ở máy
++ Chạy từ cơ sở dữ liệu trống ra đúng 57 bảng và 121 khóa ngoại
+#1.4c | Viết migration cho luật cấm sửa và tài khoản dọn dữ liệu | BE-A |  | 1.4a | target-schema.sql
+- Trigger chỉ-ghi-thêm, ràng buộc người lập khác người duyệt, tài khoản yuki_purge
++ Sửa hạn trong bảng lots bị từ chối (AC18)
+#1.4d | Viết phân vùng theo tháng cho bảng nhiệt độ | BE-A |  | 1.4a | target-schema.sql, Kiến trúc 5 (EV8)
+- Phân vùng temp_readings theo tháng, phân vùng mặc định cho dòng nằm ngoài
++ Ghi số đo của hai tháng thì vào đúng hai phân vùng
+#1.4b | Tạo dữ liệu biên cho hạn dùng, nhiệt độ và truy xuất | QA-A |  | 1.4a, 1.4c | Kiến trúc 9
+- Dữ liệu giả cho hai loại hạn, 3 dải nhiệt, gạo, bò; nạp và xóa lại được ở dev và test
++ Đủ dữ liệu cho các kịch bản nhập, phân bổ, xuất, nhiệt độ
++ Không có tên người hay dữ liệu thật
+#1.4e | Tạo dữ liệu biên cho giao hàng và tuyến sát giới hạn giờ | QA-A |  | 1.4b | Kiến trúc 9
+- Hai điều kiện giao, tuyến và tài xế sát từng giới hạn giờ lái
++ Đủ dữ liệu cho các kịch bản lập tuyến và giao hàng còn lại của AC1 đến AC22
+#1.5 | Viết lớp API dùng chung | BE-A |  |  | api-conventions, error-codes, log-convention
+#1.5a | Viết định dạng lỗi, kiểm đầu vào và mã theo dõi | BE-B |  |  | api-conventions, error-codes
+- Khung NestJS, định dạng lỗi chung, câu lỗi tiếng Nhật theo bảng mã
+- X-Correlation-Id đi qua log, trace và audit
++ Mọi lỗi trả đúng dạng và mã HTTP của quy ước
+#1.5b | Viết chống gửi trùng | BE-A |  | 1.5a, 1.4a | api-conventions quy ước 6
+- Lưu Idempotency-Key cùng transaction, trả lại đúng phản hồi lần đầu trong 48 giờ, so request_hash
++ Gửi lại cùng khóa cho kết quả cũ, khác nội dung trả E-COM-005
++ Hai yêu cầu cùng khóa chạy đồng thời chỉ ghi một lần
+#1.5d | Viết chống ghi đè và chờ khóa có hạn | BE-A |  | 1.5a, 1.4a | api-conventions quy ước 7
+- So row_version, chờ khóa quá 3 giây trả 503
++ Hai người sửa cùng bản ghi thì người sau nhận lỗi, không mất dữ liệu của người trước
+#1.5c | Viết hàm ghi nhật ký kiểm toán | BE-A |  | 1.5a, 1.4a, 1.4c | ADR-0011, log-convention
+- Hàm ghi audit_events trong cùng transaction với việc nghiệp vụ
++ audit_events không sửa, không xóa được bằng tài khoản ứng dụng
+#1.5e | Viết hàng đợi outbox và worker | BE-A |  | 1.5c | Kiến trúc 5, log-convention
+- Worker đọc outbox_messages, thử lại 5 lần giãn cách 1, 2, 4, 8, 16 phút, ghi dead_at khi hết lượt
++ Worker dừng giữa chừng rồi chạy lại không mất việc
+#1.6 | Làm đăng nhập và phân quyền phía máy chủ | BE-B |  |  | Kiến trúc 7, api-conventions Xác thực
+#1.6a | Nối đăng nhập OIDC và phiên trong Redis | BE-B |  | 1.5a | Kiến trúc 7, EV6
+- Đăng nhập OIDC, phiên trong Redis, cookie sid; IdP lỗi thì phiên đang mở vẫn dùng được
++ Hết phiên trả 401, đăng nhập lại quay về đúng chỗ
++ IdP tắt: người đang mở phiên làm tiếp, người mới thấy M_11
+#1.6d | Viết chống CSRF và bắt buộc MFA theo vai trò | BE-B |  | 1.6a | Kiến trúc 7
+- X-CSRF-Token cho mọi yêu cầu ghi; yêu cầu MFA cho quality, master, admin
++ Yêu cầu ghi thiếu mã bị từ chối; vai trò cần MFA mà chưa có thì không vào được
+#1.6b | Viết kiểm quyền theo danh mục 30 API | BE-B |  | 1.6a | api-list, common-spec 4
+- Guard đọc vai trò từ api-list, quyền gộp khi một người có nhiều vai trò
+- Ghi auth.denied vào nhật ký
++ API gọi sai vai trò trả E-COM-003
+#1.6c | Kiểm chứng chỉ thiết bị của điện thoại tài xế | BE-B |  | 1.6a | api-conventions Xác thực, N8
+- Đọc và kiểm chứng chỉ do MDM cấp, danh sách thiết bị được phép
++ Điện thoại không có chứng chỉ không gọi được API nào của tài xế
+#1.6e | Viết phiên 12 giờ và gắn mã thiết bị cho tài xế | BE-B |  | 1.6c | api-conventions Xác thực, N8
+- Phiên 12 giờ cho tài xế; gắn device_code vào sự kiện và POD
++ Sự kiện nào của tài xế cũng biết gửi từ thiết bị nào
+#1.7 | Dựng khung giao diện React PWA | FE-A |  |  | common-spec, wireframe chung
+#1.7a | Dựng khung màn hình, menu theo vai trò và chữ dùng chung | FE-A |  |  | common-spec 1, 4
+- Khung PC 1440, tablet 1024, điện thoại 390; menu theo ma trận quyền; chữ tiếng Nhật và giờ JST tập trung một chỗ
++ Mỗi vai trò chỉ thấy đúng menu của mình
+#1.7c | Dựng bộ thành phần giao diện dùng chung | FE-A |  | 1.7a | wireframe chung
+- Bảng, nút, badge, form, hộp thoại
++ Bộ thành phần khớp wireframe, dùng được bằng bàn phím
+#1.7b | Viết lớp gọi API và hành vi lỗi chung | FE-A |  | 1.7a | common-spec 2, error-codes
+- Khóa nút khi ghi, giữ Idempotency-Key khi thử lại, xử lý 401, 403, 409, 503
+- Đánh dấu ô sai, giữ dữ liệu đã nhập, báo mất mạng
++ Mỗi hành vi ở common-spec mục 2 có một ca kiểm thử
+#1.8 | Làm API tải file bằng chứng lên và xuống | BE-B |  | 1.5b, 1.5d | DLV-4, api-list
+#1.8a | Viết API tải file lên S3 (DLV-4) | BE-B |  | 1.5b, 1.5d, 1.2a | DLV-4
+- Nhận ảnh, chữ ký, PDF, CSV tối đa 10 MB; kiểm loại file, tính SHA-256
+- Ghi S3 và bảng files
++ File quá cỡ hoặc sai loại trả E-COM-001
++ Tải lại cùng file không tạo hai bản ghi
+#1.8b | Viết hợp đồng và code API xem file bằng chứng | BE-B |  | 1.8a | api-list (phần chưa viết hợp đồng)
+- Viết hợp đồng API tải file về theo quyền, sau đó code
+- Không cho mở thẳng S3, ghi nhật ký mỗi lần xem dữ liệu cá nhân
++ Vai trò không có quyền xem chữ ký hoặc ảnh thì bị từ chối
+#1.9 | Dựng log, trace và cảnh báo vận hành | INF-A |  | 1.2b, 1.5a | Kiến trúc 8 (N4, N6), 10
+#1.9a | Thu log, trace và dựng bảng theo dõi | INF-A |  |  | Kiến trúc 8 (N6), 10
+- Thu log, trace theo correlation_id; bảng theo dõi API, DB, hàng đợi
++ Tra được một yêu cầu từ đầu tới cuối bằng một mã
+#1.9b | Đặt cảnh báo và gọi người trực | INF-A |  | 1.9a | Kiến trúc 8 (N4), 10
+- Cảnh báo 5xx quá 1%, p95 ghi quá 3 giây, có dead_at
++ Tạo lỗi giả thì cảnh báo tới người trực
+#1.10 | Viết việc nền hằng ngày EV8 | BE-A |  | 1.5e, 1.4d | Kiến trúc 5 (EV8), IMPORT_READINGS
+#1.10a | Chuyển phiên bản hết hạn và giữ đủ phân vùng | BE-A |  |  | Kiến trúc 5 (EV8), IMPORT_READINGS
+- Chuyển phiên bản hết hạn sang retired, giữ đủ phân vùng cho 12 tháng tới
++ Dòng nằm ở phân vùng mặc định được chuyển đúng tháng
+#1.10b | Dọn khóa chống trùng, outbox và file không ai trỏ tới | BE-A |  | 1.10a | Kiến trúc 5 (EV8)
+- Xóa idempotency_keys quá 48 giờ, outbox đã xong quá 30 ngày, file không ai trỏ tới sau 24 giờ
++ Chạy hai lần liên tiếp thì lần sau không đổi gì (AC22)
+#1.11 | Làm rõ người duyệt phía khách và 3 chỗ hở của form | BRSE |  |  | Q-L4-08, Q-L4-15
+- Hỏi khách ai duyệt thiết kế; chốt nội bộ chỗ ghi duyệt và subtype của tài liệu
++ Có câu trả lời ghi vào tài liệu kiến trúc, đổi trạng thái hai câu hỏi
+@E02 | Dữ liệu gốc, hợp đồng và duyệt hai người | Phiên bản có ngày hiệu lực, người lập khác người duyệt, hợp đồng giao hàng theo từng khách và SKU.
+#2.1 | Viết API đọc hợp đồng (MST-1, MST-2) | BE-B | R5 | 1.6b | MST-1, MST-2
+- Danh sách hợp đồng đang hiệu lực, các phiên bản của một hợp đồng
+- Số dòng đơn đang giữ theo bản cũ
++ Tra theo ngày quá khứ ra đúng phiên bản lúc đó
+#2.2 | Viết API lập phiên bản hợp đồng (MST-3) | BE-B | R5 | 2.1 | MST-3
+- Lập bản mới, gửi duyệt, chặn khi đang có bản chờ duyệt
+- Kiểm quy tắc 1/3, 1/2, theo nhãn và allow_past_best_before
++ Bản mới chưa ảnh hưởng đơn hàng cho tới khi được duyệt
+#2.3 | Viết xử lý duyệt APPROVE_VERSION (MST-4) | BE-B |  | 2.2 | APPROVE_VERSION, ADR-0006
+#2.3a | Kiểm quyền duyệt và chặn tự duyệt | BE-B |  | 2.2 | APPROVE_VERSION 4.1
+- Chọn vai trò được duyệt theo từng loại yêu cầu, chặn người lập tự duyệt
++ Người lập bấm duyệt nhận E-COM-009 (AC12)
+#2.3d | Khóa yêu cầu và ghi từ chối kèm lý do | BE-B |  | 2.3a | APPROVE_VERSION 4.2
+- Khóa yêu cầu và bản gốc đúng thứ tự, ghi từ chối kèm lý do
++ Hai người cùng quyết định một yêu cầu thì chỉ một người thành công
+#2.3b | Duyệt phiên bản và đặt khoảng hiệu lực | BE-B | R5 | 2.3a, 2.3d | APPROVE_VERSION 4.3
+- Đặt khoảng hiệu lực cho bản mới và bản cũ, chép snapshot vào bảng hiện hành
++ Không có hai phiên bản cùng hiệu lực trong một ngày
+#2.3e | Mở dòng đơn đang chờ khi hợp đồng đã chốt | BE-B | R5 | 2.3b | APPROVE_VERSION 4.4
+- Dòng đơn ở business_review chuyển validated khi hợp đồng đã chốt quy tắc
++ Dòng đơn của khách khác không bị đổi
+#2.3c | Quyết định chênh lệch số lượng nhập | BE-B |  | 2.3a, 2.3d, 3.2d | APPROVE_VERSION 4.5
+- Duyệt thì giữ tồn; từ chối thì chuyển phần còn trong kho sang cách ly
+- Trả dòng đơn đang giữ lô bị từ chối
++ 16 ca kiểm thử của APPROVE_VERSION liên quan chênh lệch đều đạt
+#2.4 | Làm màn hình hợp đồng khách và SKU | FE-A | R5 | 1.7b | YCC_AGREEMENT
+#2.4a | Danh sách hợp đồng và lịch sử phiên bản | FE-A | R5 | 1.7b | YCC_AGREEMENT A đến C
+- Tìm, lọc, chọn hợp đồng, xem các bản và khoảng hiệu lực
+- Ghi rõ quy tắc 1/3, 1/2 là tập quán thương mại, không phải luật
++ Khớp wireframe ở 5 trạng thái
+#2.4b | Form lập bản mới, so với bản cũ và duyệt | FE-A | R5 | 2.4a, 2.3b | YCC_AGREEMENT D, E
+- Nhập quy tắc, ngày hiệu lực, lý do; xem trước ngày hạn chót theo quy tắc
+- Người duyệt xem khác biệt, duyệt hoặc từ chối
++ Người lập không thấy nút duyệt của bản mình lập
+#2.5 | Nạp dữ liệu gốc ban đầu bằng script có người duyệt | BE-B | R1 | 1.4a | MASTER_DB, PREMISE LAB-5 dòng S2
+#2.5a | Viết khung nạp có người lập, người duyệt và chạy lại được | BE-B |  |  | PREMISE LAB-5 dòng S2
+- Đọc file, kiểm dữ liệu, ghi người lập, người duyệt và nhật ký cho mỗi lần nạp
++ Chạy lại không sinh bản trùng
+#2.5b | Nạp SKU, đối tác, vị trí, xe, tài xế và ngưỡng nhiệt | BE-B | R1 | 2.5a | MASTER_DB, PREMISE LAB-5 dòng S2
+- SKU, khách, nhà cung cấp, vị trí, xe, tài xế, máy ghi, 3 dải nhiệt, bộ bằng chứng
++ Môi trường mới có đủ dữ liệu để chạy 8 màn hình cốt lõi
+#2.6 | Viết hàm quy mã khách cũ về mã hiện hành | BE-B | R4 | 1.4a | MASTER_DB, PREMISE LAB-4 P3
+- Tra customer_code_aliases, dùng chung cho phân bổ, xuất phát, POD
+- Chặn vòng lặp mã và mã trỏ tới khách đã ngừng
++ Khách đổi mã vẫn giữ nguyên mốc so đảo hạn
+#2.7 | Viết hợp đồng và code API danh sách yêu cầu chờ duyệt | BE-B |  | 2.3a | YCC_RECEIVING_INSPECTION mục 6, api-list
+- Danh sách yêu cầu chờ duyệt theo vai trò, lọc theo loại, kèm đường dẫn tới bản ghi
++ quality mở được dòng chênh lệch mà không cần biết trước số phiếu
+#2.8 | Làm rõ 4 câu hỏi về hạn dùng và hợp đồng với khách | BRSE | R3 R4 R5 |  | Q-L4-01, Q-L4-11, Q-L4-17, Q-L4-18
+- Đảo hạn có ai được bỏ qua không; đổi quy tắc thì đơn cũ theo bản nào; số ngày cảnh báo; cách tính 1/3 và 1/2
++ Bốn câu có trả lời bằng văn bản hoặc được khách đồng ý giữ giả định
+@E03 | Nhập hàng | Kiểm từng dòng hàng khi nhà cung cấp giao, tạo lô bất biến, cách ly hàng không đạt.
+#3.1 | Viết API mở phiếu, xem phiếu và lấy quy tắc SKU | BE-B |  | 1.6b, 1.4a | RCV-1, RCV-2, RCV-4
+- Mở phiếu theo chuyến giao, chặn trùng số phiếu, xem các dòng đã kiểm
+- Trả dải nhiệt, loại hạn, trường truy xuất của SKU theo ngày
++ Đúng mọi ca phản hồi trong ba file API
+#3.2 | Viết xử lý ghi dòng nhập RECEIVE_LINE (RCV-3) | BE-B |  | 3.1 | RECEIVE_LINE
+#3.2a | Kiểm quy tắc nhập theo loại hạn và nhóm truy xuất | BE-B | R3 R6 | 3.1 | RECEIVE_LINE 4.1 đến 4.3
+- Bắt đúng loại hạn của SKU; bò cần mã đúng 10 chữ số, gạo cần xuất xứ và mã giao dịch
+- SKU khác chỉ cần lô nội bộ
++ Mã bò 9 chữ số trả E-RCV-002, không tạo lô (AC11)
+#3.2b | So nhiệt độ, chia phần đạt và phần cách ly | BE-B | R1 | 3.2a | RECEIVE_LINE 4.4
+- So nhiệt độ đo với dải của SKU theo phiên bản đang hiệu lực, gồm cả hai đầu
+- Ngoài dải thì cách ly và mở hồ sơ sai lệch
++ 5,0°C đạt và 5,1°C bị cách ly với hàng mát
+#3.2c | Ghi dòng phiếu, lô bất biến và tồn kho | BE-B |  | 3.2b | RECEIVE_LINE 4.5
+- Trong một transaction: dòng phiếu, lô, tồn, di chuyển, nhật ký
++ Lỗi giữa chừng thì không còn dữ liệu dở dang
+#3.2d | Ghi chênh lệch chờ duyệt và chống gửi trùng khi nhập | BE-B |  | 3.2c | RECEIVE_LINE 4.5
+- Mở yêu cầu duyệt khi số lượng lệch, dùng lại lớp chống gửi trùng
++ 19 ca kiểm thử của RECEIVE_LINE đều đạt
+#3.3 | Làm màn hình kiểm nhập trên tablet | FE-A |  | 1.7b | YCC_RECEIVING_INSPECTION
+#3.3a | Mở phiếu và khung ba bước | FE-A |  | 1.7b | YCC_RECEIVING_INSPECTION A, B
+- Tìm hoặc mở phiếu, nhà cung cấp, giờ tới, thanh bước
++ Nút cao từ 48 px, dùng được khi đeo găng
+#3.3b | Form kiểm một dòng hàng: ô nhập đổi theo SKU | FE-A | R3 R6 | 3.3a, 3.2c | YCC_RECEIVING_INSPECTION C
+- Quét mã, nhãn hạn đổi theo loại hạn, ô riêng cho bò và gạo; kiểm ngay tại ô
++ Mỗi loại SKU chỉ hiện đúng các ô cần nhập
+#3.3d | Form kiểm một dòng hàng: nhiệt độ, ảnh và dải tạm | FE-A | R1 | 3.3b, 1.8a | YCC_RECEIVING_INSPECTION C
+- Nhập nhiệt độ, chụp ảnh, chọn dải nhiệt tạm; giữ dữ liệu khi lỗi
++ Gửi lỗi rồi gửi lại không phải nhập lại từ đầu
+#3.3c | Kết quả tạo lô, cách ly và duyệt chênh lệch | FE-A |  | 3.3b, 3.3d, 2.3c | YCC_RECEIVING_INSPECTION D đến F
+- Hiện lô vừa tạo, lý do cách ly, dòng chờ duyệt cho quality
++ Người ghi dòng không tự duyệt được chênh lệch của mình
+#3.4 | Viết hợp đồng và code API xác nhận xong phiếu nhập | BE-B |  | 3.2d | YCC_RECEIVING_INSPECTION mục 6, api-list
+- Chuyển phiếu từ open sang confirmed, kiểm còn dòng chờ duyệt không
++ Phiếu đã xác nhận không nhận thêm dòng, trả E-COM-008
+@E04 | Bộ luật lô và phân bổ | Năm bước loại lô theo đúng thứ tự, chọn FEFO rồi FIFO, giữ hàng đủ hoặc không giữ.
+#4.1 | Viết bộ luật lô EVALUATE_LOT | BE-C |  |  | EVALUATE_LOT, ADR-0002, ADR-0003
+#4.1a | Tách nhánh 消費期限 và 賞味期限 | BE-C | R3 |  | EVALUATE_LOT 4.1, 4.2, 4.6
+- 消費期限: hạn bằng hoặc trước ngày muộn hơn của hôm nay và ngày giao thì chặn cứng
+- 賞味期限: chỉ cảnh báo theo alert_days, không chặn ở bước 1
++ Ca 1 đến 4 và ca 20 của EVALUATE_LOT đạt
+#4.1b | Loại lô lệch nhiệt và lô cách ly | BE-C | R1 | 4.1a | EVALUATE_LOT 4.3
+- Loại khi có hồ sơ sai lệch mở, vị trí khác dải nhiệt của SKU, đang cách ly
++ Ca 5 đến 7 đạt, đúng một lý do cho mỗi lô
+#4.1c | Tính cửa sổ giao 1/3 và 1/2 theo hợp đồng | BE-C | R5 | 4.1a | EVALUATE_LOT 4.4
+- Hạn chót từ ngày sản xuất, bỏ phần lẻ, so với ngày muộn hơn của hôm nay và ngày giao
+- Quy tắc theo nhãn và cờ allow_past_best_before
++ Ca 8 đến 14 và 22 đến 24 đạt
+#4.1d | Kiểm đảo hạn theo lịch sử từng khách | BE-C | R4 | 4.1a | EVALUATE_LOT 4.5, ADR-0004
+- So với lô khách đã nhận gần nhất cùng SKU và với đơn giao sớm hơn đang trên đường
+- Bỏ các lần giao đã đảo, hạn bằng nhau thì đạt
++ Ca 15 đến 19 đạt; khách khác không bị ảnh hưởng (AC3)
+#4.1e | Đưa 24 ca của bộ luật lô vào CI | QA-A | R3 R4 R5 | 4.1b, 4.1c, 4.1d | EVALUATE_LOT 5, N7
+- Tự động hóa cả 24 ca, thêm ca giao nhau giữa các bước
++ Sửa một dấu so sánh trong luật thì có ca báo hỏng
+#4.2 | Viết xử lý phân bổ ALLOCATE_ORDER (ALC-1) | BE-C |  | 4.1d | ALLOCATE_ORDER, ADR-0005
+#4.2a | Khóa dữ liệu và nạp đầu vào cho bộ luật | BE-C | R4 | 4.1d, 1.5b, 1.5d, 2.6 | ALLOCATE_ORDER 4.1, 4.2
+- Khóa theo cặp khách và SKU, dòng đơn, tồn kho đúng thứ tự chung
+- Đọc mốc đảo hạn sau khi đã khóa
++ Hai yêu cầu cùng khách và SKU không đọc mốc cũ
+#4.2b | Chọn lô FEFO, FIFO và giữ đủ hoặc không giữ | BE-C |  | 4.2a | ALLOCATE_ORDER 4.3 đến 4.5
+- Xếp lô đạt theo hạn rồi ngày nhập, giữ nhiều lô cho một dòng
+- Thiếu hàng thì không giữ phần nào, ghi số thiếu và lý do từng lô
++ Cần 160, còn 120: E-ALC-001 với short_qty 40 (AC15)
+#4.3 | Viết API đọc dòng đơn và căn cứ phân bổ | BE-C |  | 1.5a, 1.4a | ORD-1, ALC-2
+- Danh sách dòng đơn có lọc, phân trang; các lần phán định và căn cứ
++ Mỗi lô bị loại trả đúng con số đã dùng để so
+#4.4 | Làm màn hình phân bổ | FE-A |  | 1.7b | YCC_ALLOCATION
+#4.4a | Danh sách dòng đơn và bộ lọc | FE-A |  | 1.7b | YCC_ALLOCATION A, B
+- Danh sách bên trái, lọc theo trạng thái, khách, ngày giao
+- Dòng chưa chốt hợp đồng có đường dẫn sang hợp đồng
++ Giữ vị trí danh sách khi xem nhiều dòng liên tiếp
+#4.4b | Chạy phân bổ và xem căn cứ 5 bước từng lô | FE-A | R3 R4 R5 | 4.4a, 4.2b | YCC_ALLOCATION C đến F
+- Hiện 5 bước của từng lô, lý do loại, số đã so, cảnh báo sắp hết hạn
+- Trạng thái thiếu hàng, xung đột dữ liệu, xem lại lần chạy cũ
++ Người dùng thấy ngày nào so với ngày nào khi bị chặn đảo hạn
+#4.5 | Cho trả phân bổ và hủy dòng đơn | BE-C |  | 4.2b | common-spec 5, ALLOCATE_ORDER, PREMISE LAB-5 dòng S5
+#4.5a | Viết hợp đồng API trả phân bổ và hủy dòng đơn | BRSE |  |  | common-spec 5, api-list
+- Điều kiện trạng thái, lý do bắt buộc, ảnh hưởng tới tuyến đang chứa dòng đơn
++ PL duyệt hợp đồng trước khi code
+#4.5b | Code API trả phân bổ và hủy dòng đơn | BE-C |  | 4.5a, 4.2b | common-spec 5
+- Trả hàng đang giữ về tồn, chuyển trạng thái, ghi nhật ký, thêm nút trên màn hình phân bổ
++ Trả xong thì tồn còn trống tăng đúng bằng số đã giữ
+#4.6 | Kiểm thử phân bổ đồng thời trên Postgres thật | QA-A |  | 4.2b | ADR-0005, ALLOCATE_ORDER
+- Nhiều phiên cùng tranh một lô, cùng khách khác lô, chờ khóa quá 3 giây
++ 0 lần giữ quá số tồn trong 1.000 lượt chạy song song
+#4.7 | Nạp lịch sử giao 3 năm làm mốc đảo hạn | BE-C | R4 | 1.4a, 2.6, 12.14a | PREMISE LAB-4 mục 4, ORDER_DB
+#4.7a | Chuyển file lịch sử giao, quy mã khách và SKU | BE-C | R4 |  | PREMISE LAB-4 mục 4, ORDER_DB
+- Chuyển file lịch sử giao sang accepted_deliveries nguồn MIGRATION, liệt kê dòng không ghép được
++ Mỗi cặp khách và SKU có đúng mốc gần nhất như file nguồn
+#4.7b | Đối chiếu số dòng và khóa chạy thật khi chưa nạp xong | BE-C | R4 | 4.7a | PREMISE LAB-4 mục 4
+- Đối chiếu số dòng và mốc với file nguồn, báo cáo phần lệch
++ Chưa nạp xong thì không bật cho chạy thật
+@E05 | Lấy hàng và kiểm xuất | Quét đúng lô, kiểm lại luật và nhiệt độ trước khi chất xe (cổng 2).
+#5.1 | Viết API đối chiếu khi lấy hàng (OUT-1) | BE-C |  | 4.2b | OUT-1
+- So SKU, lô, số lượng quét với phân bổ; đủ mọi phân bổ thì dòng đơn sang picked
++ Quét sai lô trả đúng mã lỗi và không đổi tồn
+#5.2 | Viết xử lý kiểm xuất OUTBOUND_CHECK (OUT-2) | BE-C |  | 5.1 | OUTBOUND_CHECK
+#5.2a | Kiểm xe, chạy lại 5 bước và trả hàng khi không đạt | BE-C | R3 R4 | 5.1, 4.1d | OUTBOUND_CHECK 4.1 đến 4.3
+- Xe phải khớp tuyến; gọi lại bộ luật ở cổng OUTBOUND
+- Không đạt thì trả cả dòng đơn về validated, dùng chung hàm releaseOrderLine
++ Khách vừa nhận lô mới hơn: E-OUT-003, dòng đơn về validated (AC4)
+#5.2b | Kiểm nhiệt độ hàng và cách ly phần đã lấy | BE-C | R1 | 5.2a, 9.4 | OUTBOUND_CHECK 4.4
+- Nhiệt độ hàng ngoài dải thì mở hoặc nối hồ sơ sai lệch, chỉ cách ly phần đã lấy
++ Phần chưa lấy của cùng lô không bị chuyển vị trí
+#5.2c | Kiểm nhiệt độ xe và ghi kết quả đạt | BE-C | R1 | 5.2a | OUTBOUND_CHECK 4.5, 4.6
+- Xe ngoài dải thì giữ picked để kiểm lại; đạt thì sang loaded, ghi số seal
++ Kiểm lại với xe đúng thì qua được, không phải phân bổ lại
+#5.3 | Làm màn hình lấy hàng và kiểm xuất trên tablet | FE-A |  | 1.7b | YCC_OUTBOUND_CHECK
+#5.3a | Quét lấy hàng theo từng phân bổ | FE-A |  | 1.7b | YCC_OUTBOUND_CHECK A đến C
+- Quét GS1-128 và QR, đếm số đã lấy, báo sai lô ngay
++ Dùng được với máy quét và nhập tay khi mã hỏng
+#5.3b | Kiểm trước khi chất xe và xử lý không đạt | FE-A | R1 R4 | 5.3a, 5.2c | YCC_OUTBOUND_CHECK D đến G
+- Nhập nhiệt độ hàng, xe, seal; hiện lý do không đạt và việc phải làm tiếp
++ Mỗi kết quả không đạt có hướng dẫn bước kế tiếp
+@E06 | Lập tuyến giao hàng | Gom dòng đơn thành tuyến, lấy thời gian chạy, sửa và công bố bản tuyến. Phần luật giờ lái nằm riêng ở epic Giới hạn giờ lái.
+#6.1 | Viết API danh sách tuyến và dòng đơn chưa xếp (RTE-1) | BE-A |  | 1.6b | RTE-1
+- Tuyến theo ngày, dòng đơn chưa xếp, số POD lệch cần xử lý
++ Trả đúng ngày theo JST
+#6.2 | Viết API tạo tuyến nháp (RTE-2) | BE-A |  | 6.1, 6.4 | RTE-2
+- Ghi routes và route_stops, kiểm ngày giao, dải nhiệt của xe, dòng đơn đã ở tuyến khác
+- Tính thời gian từng chặng có điểm nghỉ
++ Mỗi dòng đơn sai trả một lỗi E-RTE-005 kèm lý do
+#6.3 | Viết API sửa và hủy tuyến (RTE-3) | BE-A |  | 6.2 | RTE-3
+- Tuyến đã công bố phải có lý do; sửa thì quay về created
+- Tính lại giờ kế hoạch của tài xế cũ khi đổi hoặc hủy
++ Sửa bản đã công bố không có lý do trả E-RTE-002 (AC8)
+#6.4 | Nối dịch vụ bản đồ và lưu thời gian chạy 24 giờ | BE-A |  | 1.5a, 1.4a | EV2, RTE-4
+#6.4a | Gọi dịch vụ bản đồ có giới hạn chờ và thử lại | BE-A |  |  | EV2
+- Gọi ngoài transaction, chờ tối đa 5 giây, thử lại 2 lần
++ Bản đồ không trả lời thì yêu cầu của người dùng không bị treo
+#6.4b | Lưu thời gian chạy 24 giờ và nhập tay | BE-A |  | 6.4a | EV2, RTE-4
+- Lưu travel_times, dùng lại trong 24 giờ; cho nhập tay và ghi nguồn MANUAL
++ Bản đồ lỗi thì dùng số cũ chưa quá 24 giờ và báo rõ chặng cũ
+#6.5 | Viết xử lý công bố PUBLISH_ROUTE (RTE-5) | BE-A |  | 6.2 | PUBLISH_ROUTE
+#6.5a | Khóa tài xế, xe, dòng đơn và kiểm điều kiện | BE-A |  | 6.2 | PUBLISH_ROUTE 4.1 đến 4.3
+- Khóa đúng thứ tự, kiểm lại dòng đơn, kiểm thời gian chạy còn trong 24 giờ
++ Đúng 24 giờ đạt, thêm 1 giây trả E-RTE-003
+#6.5b | Ghi bản công bố và lịch sử phiên bản | BE-A |  | 6.5a, 7.5 | PUBLISH_ROUTE 4.5 (No 1, 2, 5), RTE-6
+- Tăng version, ghi route_versions kèm snapshot và quy định đã dùng, API xem lịch sử RTE-6
++ Bản cũ vẫn xem được với quy định cũ
+#6.6 | Làm màn hình lập tuyến | FE-B |  | 1.7b | YCC_ROUTE_PLAN
+#6.6a | Xếp dòng đơn thành điểm dừng, chọn xe và tài xế | FE-B |  | 1.7b | YCC_ROUTE_PLAN A đến C, G, H
+- Danh sách chưa xếp, thêm, đổi thứ tự, thêm điểm nghỉ, giờ xuất phát, thời gian chạy nhập tay
++ Xếp được bằng bàn phím, không bắt buộc kéo thả
+#6.6b | Công bố, sửa có lý do và lịch sử bản | FE-B |  | 6.6a, 6.5b | YCC_ROUTE_PLAN E, F
+- Nút công bố, hộp nhập lý do, danh sách phiên bản
++ Tuyến đang sửa báo rõ tài xế chưa xuất phát được

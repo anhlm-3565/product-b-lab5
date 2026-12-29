@@ -1,0 +1,339 @@
+@E07 | Giới hạn giờ lái xe tải từ 2024 | Tách riêng khỏi lập tuyến: bộ luật giờ lái, chặn công bố, kiểm lại lúc xuất phát, giờ công thực tế và dữ liệu giờ công cũ.
+#7.1 | Đối chiếu lại quy định và làm rõ 5 câu hỏi giờ lái với khách | BRSE | R2 |  | Q-L4-02, Q-L4-03, Q-L4-09, Q-L4-12, Q-L4-20, ADR-0007
+- Đối chiếu 12 giới hạn với văn bản và Q&A của Bộ Lao động Nhật
+- Hỏi thỏa ước lao động, dỡ hàng có tính nghỉ không, phút trước và sau ca, cách tính làm thêm, hạn xuất phát trễ
++ Khách xác nhận bằng văn bản từng giới hạn hoặc đồng ý giữ giả định
+#7.2 | Nạp phiên bản quy định giờ lái đầu tiên | BE-A | R2 | 1.4a, 1.4c, 7.1 | MASTER_DB driver_rules, PREMISE LAB-5 dòng S2
+- Script nạp một dòng driver_rules kèm nguồn, ngày hiệu lực, ngày kiểm, người lập và người duyệt là planner
+- Kiểm không trùng khoảng hiệu lực
++ Có dòng này thì công bố được tuyến; thiếu thì trả E-RTE-004
+#7.3 | Viết bộ luật giờ lái DriverRuleEngine | BE-A | R2 |  | EVALUATE_ROUTE, ADR-0002, ADR-0007
+#7.3a | Dựng thanh thời gian, chia ca và tính ngày công | BE-A | R2 |  | EVALUATE_ROUTE 4.2
+- Đoạn lái, giao, nghỉ, trước và sau ca; ca mới khi nghỉ từ 540 phút
+- Một công thức dùng cho cả kế hoạch và thực tế, xử lý tuyến qua nửa đêm
++ Ca T19 và T20 đạt: nghỉ 540 là hai ca, 539 là một ca
+#7.3b | Kiểm lái liên tục 4 giờ và nghỉ cộng dồn 30 phút | BE-A | R2 | 7.3a | EVALUATE_ROUTE 4.3
+- Cộng dồn các lần nghỉ từ 10 phút, dỡ hàng không tính là nghỉ, cộng cả chuyến trước cùng ca
+- Khoảng giờ vi phạm và gợi ý chỗ nghỉ
++ Ca T1 đến T5 và T12 đạt
+#7.3c | Kiểm trùng tuyến, 拘束時間 và nghỉ giữa ca | BE-A | R2 | 7.3a | EVALUATE_ROUTE 4.4
+- Trên 15 giờ là vi phạm, trên 13 giờ là cảnh báo, đếm ngày quá 14 giờ trong tuần
+- Nghỉ dưới 9 giờ là vi phạm, dưới 11 giờ là cảnh báo; trùng tài xế hoặc xe
++ Ca T6, T13 đến T15, T18 và T21 đạt
+#7.3d | Kiểm lái bình quân 2 ngày | BE-A | R2 | 7.3a | EVALUATE_ROUTE 4.5
+- Vi phạm khi cả cặp hôm trước và cặp hôm sau vượt 18 giờ, một cặp thì cảnh báo
+- Xét cả ngày bên cạnh vì tuyến mới có thể làm ngày đó vi phạm
++ Ca T7 đến T9 và kịch bản AC6 đạt
+#7.3e | Kiểm lũy kế 2 tuần, tháng, năm và 960 giờ làm thêm | BE-A | R2 | 7.3a | EVALUATE_ROUTE 4.6
+- 88 giờ lái mỗi kỳ 2 tuần, 284 giờ một tháng, 3.300 giờ và 960 giờ làm thêm một năm
+- Tính cả ngày tương lai đã công bố
++ Ca T10, T11 và T16 đạt: vượt 1 phút là vi phạm
+#7.3f | Đưa 21 ca giờ lái vào CI và thêm ca tới hạn | QA-A | R2 | 7.3b, 7.3c, 7.3d, 7.3e | EVALUATE_ROUTE 5, N7
+- Tự động hóa T1 đến T21, thêm ca đổi quy định giữa tháng và ca qua năm mới
++ Mỗi giới hạn có ca đúng bằng và ca vượt 1 phút
+#7.4 | Viết API kiểm giờ lái (RTE-4) | BE-A | R2 | 7.2, 7.3a, 6.2, 6.4 | EVALUATE_ROUTE 4.1, 4.7, RTE-4
+- Nạp quy định theo ngày chạy, tuyến khác, ngày công cả năm, bất khả kháng đã duyệt
+- Lấy lại thời gian chạy quá 24 giờ, lưu kết quả kiểm và nhật ký
++ ACTUAL thắng PLAN, PLAN thắng MIGRATION khi cùng một ngày
+#7.5 | Chặn công bố tuyến vi phạm và ghi giờ kế hoạch | BE-A | R2 | 7.4, 6.5a | PUBLISH_ROUTE 4.4, 4.5 (No 3, 4)
+#7.5a | Chặn công bố tuyến vi phạm giờ lái | BE-A | R2 |  | PUBLISH_ROUTE 4.4
+- Kiểm lại sau khi khóa tài xế và xe; vi phạm thì lưu kết quả, trả E-RTE-001, không vai trò nào bỏ qua
++ Ca P1, P2 và P6 đạt
+#7.5b | Ghi giờ kế hoạch của ngày khi công bố | BE-A | R2 | 7.5a | PUBLISH_ROUTE 4.5 (No 3, 4)
+- Tính lại dòng PLAN của ngày, xóa ACTUAL cũ khi thêm chuyến
++ Ca P9 đạt
+#7.6 | Kiểm giờ nghỉ thật khi xe xuất phát | BE-A | R2 | 7.3a, 8.3 | DEPART_ROUTE 4.1, 4.2
+- Cuối ca trước lấy từ giờ về kho thật, dùng giờ máy chủ, trả giờ sớm nhất được chạy
+- Hạn xuất phát trễ 6 giờ, chặn khi tuyến trước chưa bấm về kho
++ Ca D11 đến D16 đạt; chỉnh giờ điện thoại không qua được
+#7.7 | Tính ngày công thực tế từ sự kiện của tài xế | BE-A | R2 | 7.3a, 8.3 | DLV-3 mục 5, EVALUATE_ROUTE 4.2 (No 6 đến 8)
+- Khi mọi tuyến trong ngày đã về kho thì ghi dòng ACTUAL; sự kiện tới muộn thì tính lại
+- Xử lý thiếu giờ rời điểm hoặc thiếu giờ hết nghỉ
++ Sự kiện gửi trễ 3 giờ cho cùng kết quả với gửi đúng giờ
+#7.8 | Hiện giờ lái trên màn hình lập tuyến | FE-B | R2 | 6.6a, 7.4 | YCC_ROUTE_PLAN D
+#7.8a | Vẽ thanh thời gian và tô đỏ khoảng vi phạm | FE-B | R2 | 6.6a, 7.4 | YCC_ROUTE_PLAN D-1 đến D-5
+- Đoạn lái, giao, nghỉ, trước và sau ca theo phút; tô đỏ đúng khoảng máy chủ trả
++ Người chỉ dùng bàn phím hoặc không phân biệt màu vẫn đọc được vi phạm
+#7.8b | Hiện tổng giờ, phần còn lại và lý do khóa công bố | FE-B | R2 | 7.8a, 7.5 | YCC_ROUTE_PLAN D-6 đến D-9
+- Bảng 拘束, lái, làm thêm so với giới hạn; danh sách vi phạm, gợi ý nghỉ, nguồn quy định
++ Còn vi phạm thì nút công bố khóa và nói rõ vì sao
+#7.9 | Nạp giờ công cũ của tài xế để tính lũy kế | BE-A | R2 | 7.3e | PREMISE LAB-5 dòng S1, TRANSPORT_DB driver_work_days
+#7.9a | Viết thiết kế nạp giờ công cũ | BRSE | R2 | 7.1 | driver_work_days basis MIGRATION
+- Hỏi khách có bảng giờ công từ đầu năm ở dạng nào; ánh xạ sang lái, nghỉ, 拘束, làm thêm
+- Cách xử lý ngày thiếu số liệu
++ PL duyệt thiết kế, có file mẫu với dữ liệu giả
+#7.9b | Viết script nạp giờ công cũ của tài xế | BE-A | R2 | 7.9a, 7.3e | driver_work_days basis MIGRATION
+- Nạp dòng MIGRATION từ đầu năm tới ngày chuyển hệ thống; thiếu ngày nào thì liệt kê
++ Chạy lại không sinh ngày công trùng
+#7.9c | Đối chiếu tổng giờ cũ và cảnh báo tài xế thiếu số | BE-A | R2 | 7.9b | driver_work_days basis MIGRATION
+- Đối chiếu tổng tháng và năm với bảng nguồn
++ Tổng của từng tài xế khớp bảng nguồn
++ Tài xế chưa có số cũ thì có cảnh báo trước khi cho công bố tuyến
+#7.10 | Viết thiết kế ghi nhận bất khả kháng | BRSE | R2 | 7.1 | F-038, SCR-036, TRANSPORT_DB unforeseen_events
+- Màn hình, API ghi và duyệt sự kiện, bằng chứng, ai được duyệt; báo cáo tách khỏi giờ thường
++ Phần trừ giờ khớp EVALUATE_ROUTE 4.1 dòng 8 và ca T15
+#7.11 | Viết thiết kế màn hình phiên bản quy định giờ lái | BRSE | R2 | 7.1 | F-005, SCR-006
+- Lập bản mới, so với bản cũ, nguồn và ngày kiểm, duyệt bởi planner khác
++ Đủ spec màn hình, API và ảnh wireframe theo form của LAB-4
+#7.12 | Kiểm thử công bố đồng thời và luồng giờ lái đầu cuối | QA-A | R2 | 7.5 | PUBLISH_ROUTE 5 (P3, P4), DEPART_ROUTE 5
+#7.12a | Kiểm thử hai người cùng công bố tuyến | QA-A | R2 |  | PUBLISH_ROUTE 5 (P3, P4)
+- Hai người công bố tuyến trùng tài xế hoặc trùng xe cùng lúc
++ Chỉ một trong hai tuyến trùng được công bố
+#7.12b | Kiểm thử luồng giờ lái từ lập tuyến tới hôm sau | QA-A | R2 | 7.6, 7.7, 7.8b | DEPART_ROUTE 5
+- Lập tuyến, công bố, chạy trễ, về kho, lập tuyến hôm sau với giờ thật
++ Tuyến hôm sau dùng giờ thực tế, không dùng giờ kế hoạch
+@E08 | Giao hàng và POD | Tài xế xuất phát, ghi hành trình và bằng chứng giao, kể cả khi mất mạng.
+#8.1 | Viết API tuyến hôm nay của tài xế (DLV-1) | BE-C |  | 1.6c, 1.6e, 6.5b | DLV-1
+- Chọn đúng tuyến khi có tuyến hôm qua chưa về kho, chỉ trả tuyến của chính tài xế
++ Tuyến đang được sửa thì báo đang sửa, không trả bản cũ
+#8.2 | Viết xử lý xuất phát DEPART_ROUTE (DLV-2) | BE-C |  | 8.1 | DEPART_ROUTE
+#8.2a | Khóa dữ liệu và chạy lại 5 bước ở cổng 3 | BE-C | R3 R4 | 8.1, 5.2a | DEPART_ROUTE 4.3, 4.4
+- Khóa theo khách và SKU, kiểm đã qua kiểm xuất, đánh giá hết mọi lô rồi mới trả lỗi
++ Ca D2 đến D6 đạt
+#8.2c | Trả hàng không đạt khi xe chưa chạy được | BE-C | R3 R4 | 8.2a | DEPART_ROUTE 4.5
+- Lưu phần trả hàng dù yêu cầu trả 409
++ Ca D10 đạt
+#8.2b | Trừ tồn và ghi di chuyển khi xuất kho | BE-C |  | 8.2a, 8.2c, 7.6 | DEPART_ROUTE 4.6
+- Trừ tồn, ghi di chuyển SHIP cho từng phần đã chất
++ Bấm hai lần chỉ trừ tồn một lần (D8)
+#8.2d | Đổi trạng thái tuyến, dòng đơn và ghi sự kiện xuất phát | BE-C |  | 8.2b | DEPART_ROUTE 4.6
+- Đổi trạng thái dòng đơn và tuyến, ghi sự kiện DEPART trong cùng transaction
++ Tuyến đã chạy thì không sửa được nữa
+#8.3 | Viết API ghi hành trình và nhập hàng trả (DLV-3) | BE-C |  | 8.1 | DLV-3
+- Nhận một loạt sự kiện đến, rời, nghỉ, về kho; một phần tử sai thì không ghi cả loạt
+- Về kho thì nhập hàng trả vào khu cách ly cùng dải nhiệt
++ Gửi lại cùng loạt không sinh sự kiện trùng
+#8.4 | Viết xử lý ghi POD RECORD_POD (DLV-5) | BE-C |  | 8.2b, 8.2d | RECORD_POD, ADR-0009
+#8.4a | Khóa, chống trùng và mã băm bằng chứng | BE-C |  | 8.2b, 8.2d, 1.8a | RECORD_POD 4.1
+- Ba đường: gửi mới, gửi từ hàng đợi, sửa bằng chứng; mã băm theo RFC 8785
++ Gửi mỗi POD hai lần, máy chủ vẫn có đúng 2 POD (AC10)
+#8.4b | Kiểm bằng chứng theo 車上渡し và 軒先渡し | BE-C |  | 8.4a | RECORD_POD 4.3, A14
+- Đọc danh sách bằng chứng có phiên bản; mã ngoại lệ và lý do khi khách vắng hoặc từ chối
++ 軒先渡し thiếu ảnh trả E-DLV-002 (AC9)
+#8.4c | Kiểm đảo hạn ở cổng 4 và đánh dấu POD lệch | BE-C | R4 | 8.4a, 2.6 | RECORD_POD 4.2
+- POD gửi ngay thì trả số lượng vi phạm; POD từ hàng đợi thì vẫn nhận và đặt conflict
+- Kẹp giờ bàn giao, kiểm quá 8 giờ
++ Hàng đã giao không bao giờ bị mất bằng chứng
+#8.4d | Ghi POD, lịch sử giao và hàng trả | BE-C | R4 | 8.4b, 8.4c | RECORD_POD 4.4, 4.5
+- Ghi pods, pod_lines, accepted_deliveries theo giờ bàn giao thật, hoàn tất tuyến
+- POD tới sau khi về kho thì nhập hàng trả tại đây
++ Mốc đảo hạn của khách đổi đúng theo thứ tự bàn giao
+#8.5 | Làm màn hình giao hàng trên điện thoại | FE-B |  | 1.7b | YCC_DRIVER_DELIVERY
+#8.5a | Danh sách điểm giao hôm nay và nút xuất phát | FE-B |  | 1.7b | YCC_DRIVER_DELIVERY A, B
+- Danh sách điểm, nút xuất phát; lý do khi chưa được chạy và giờ sớm nhất
++ Tài xế chỉ thấy tuyến của mình
+#8.5c | Ghi sự kiện hành trình: đến, nghỉ, về kho | FE-B |  | 8.5a | YCC_DRIVER_DELIVERY C
+- Nút đến, nghỉ, về kho, đi kèm giờ bấm và thiết bị
++ Quên bấm về kho hôm qua thì bắt nhập giờ về thật
+#8.5b | Ghi POD theo bước: số lượng, bằng chứng, xác nhận | FE-B |  | 8.5a, 8.5c, 8.4d | YCC_DRIVER_DELIVERY D
+- Chỉ hiện bằng chứng của điều kiện đang giao; ký, chụp ảnh, chỗ đặt, mã ngoại lệ
+- Sửa bằng chứng đã gửi có lý do
++ Thiếu bằng chứng thì không hoàn tất được
+#8.6 | Làm hàng đợi POD khi mất mạng | FE-B |  | 8.5b | ADR-0009, YCC_DRIVER_DELIVERY E
+#8.6a | Mã hóa và lưu POD trong máy | FE-B |  | 8.5b | ADR-0009
+- AES-GCM trong IndexedDB, khóa Web Crypto không xuất được, lưu cả ảnh và chữ ký
++ Đọc thẳng IndexedDB không thấy tên người nhận hay ảnh
++ Tắt và mở lại ứng dụng không mất POD
+#8.6b | Đồng bộ lại theo thứ tự và không sinh POD trùng | FE-B |  | 8.6a, 8.4d | ADR-0009
+- Gửi theo thứ tự, thử lại, tách file và POD
++ Mất mạng giữa lúc gửi ảnh rồi có lại thì không sinh POD trùng
+#8.6c | Màn hình POD chưa gửi và đếm ngược 8 giờ | FE-B |  | 8.6b | YCC_DRIVER_DELIVERY E
+- Danh sách POD chưa gửi, đếm ngược 8 giờ, việc phải làm khi sắp hết giờ
++ Quá hạn thì tài xế thấy rõ phải gọi ai
+#8.7 | Xử lý POD bị lệch sau khi mất mạng | BE-C | R4 | 8.4d | RECORD_POD, PREMISE LAB-5 dòng S6
+#8.7a | Viết thiết kế xử lý POD lệch và đảo lần giao | BRSE | R4 |  | api-list, RECORD_POD mục 5
+- Người lập kế hoạch xem lý do, chấp nhận hoặc đảo; đảo cần người thứ hai duyệt
++ Mỗi mã lý do lệch có cách xử lý và kết quả với mốc đảo hạn
+#8.7b | Code API xử lý POD lệch và đảo lần giao | BE-C | R4 | 8.7a, 8.4d | RECORD_POD, ORDER_DB accepted_deliveries
+- Ghi dòng reversal, tính lại mốc, đổi trạng thái POD, nhật ký hai người
++ Đảo một lần giao thì mốc lùi về lần trước đó (ca 19 của EVALUATE_LOT)
+#8.8 | Kiểm thử mất mạng trên điện thoại thật | QA-A |  | 8.6b, 8.6c | N5, AC10
+#8.8a | Kiểm thử ngắt mạng ở điểm giao và gửi lại | QA-A |  |  | N5, AC10
+- Ngắt mạng ở điểm bàn giao, mất mạng giữa lúc gửi, quá 8 giờ
++ 0 POD mất và 0 POD trùng
+#8.8b | Kiểm thử máy hết pin, đầy bộ nhớ và giờ máy sai | QA-A |  | 8.8a | N5
+- Hết pin giữa lúc ghi, đầy bộ nhớ, giờ máy lệch
++ 0 POD mất; giờ sai được đánh dấu
+#8.9 | Làm rõ 3 câu hỏi về giao hàng và xuất kho với khách | BRSE |  |  | Q-L4-04, Q-L4-06, Q-L4-13
+- Số seal lấy từ đâu, bằng chứng của từng điều kiện giao, đổi ngày giao ở đâu
++ Ba câu có trả lời hoặc được khách đồng ý giữ giả định
+@E09 | Nhiệt độ và hồ sơ sai lệch | Nạp file máy ghi nhiệt, tìm lô bị ảnh hưởng, xử lý hồ sơ trong hạn.
+#9.1 | Viết API nhận file nhiệt độ và xem trạng thái (TMP-1, TMP-2) | BE-C |  | 1.8a, 1.5e, 1.4d | IMPORT_READINGS 4.1, TMP-1, TMP-2
+- Nhận CSV, chặn trùng bằng SHA-256, trả 202, đưa vào outbox; xem lỗi từng dòng
++ Nạp lại file đã xong trả kết quả cũ, file lần trước lỗi thì chạy lại
+#9.2 | Viết worker nạp nhiệt độ IMPORT_READINGS | BE-C |  | 9.1 | IMPORT_READINGS, ADR-0008
+#9.2a | Đọc và kiểm từng dòng file nhiệt độ | BE-C |  | 9.1 | IMPORT_READINGS 4.2, 4.3
+- Đọc từng dòng, múi giờ thiết bị, dòng sai, trùng số đo
++ Dòng sai được liệt kê kèm số dòng, dòng đúng vẫn đi tiếp
+#9.2d | Ghi số đo theo đợt, dừng và chạy tiếp được | BE-C |  | 9.2a | IMPORT_READINGS 4.4, 4.7
+- Ghi theo đợt, thử lại, dừng khi lỗi
++ Dừng giữa file rồi chạy lại không sinh số đo trùng
+#9.2b | Chọn ngưỡng theo giờ đo và mở hồ sơ mỗi đợt vượt | BE-C | R1 | 9.2a, 9.2d | IMPORT_READINGS 4.5
+- Ngưỡng của 3 dải theo phiên bản hiệu lực lúc đo; gộp đợt liên tục, nối hồ sơ đang mở
+- Mức cao khi lệch quá 3°C, hạn xem 15 phút tính từ lúc phát hiện
++ 4,5°C đo trước lúc đổi ngưỡng không mở hồ sơ (AC5)
+#9.2c | Dựng lại vị trí của lô lúc vượt ngưỡng | BE-C | R1 | 9.2b | IMPORT_READINGS 4.6
+- Dựng lại vị trí từ stock_movements theo khoảng thời gian vượt ngưỡng
++ Lô đã rời khu trước khi nạp file vẫn được tìm ra
+#9.2e | Cách ly lô bị ảnh hưởng và trả dòng đơn đang giữ | BE-C | R1 | 9.2c, 4.2b | IMPORT_READINGS 4.6
+- Cách ly cả lô đã chuyển đi, trả dòng đơn đang giữ về chờ phân bổ
++ Lô đã rời khu trước khi nạp file vẫn bị cách ly (AC16)
+#9.3 | Viết API hàng đợi và chi tiết hồ sơ (DEV-1, DEV-2) | BE-C |  | 9.2b | DEV-1, DEV-2
+- Xếp theo thời gian còn lại, chi tiết kèm lô và số đo quanh lúc vượt
++ Hồ sơ quá hạn xem vẫn hiện và ghi là trễ
+#9.4 | Viết xử lý chuyển bước hồ sơ (DEV-3) | BE-C |  | 9.3 | ADVANCE_DEVIATION
+- Bốn bước đúng thứ tự, nội dung bắt buộc từng bước, file bằng chứng khi đóng
++ Đóng hồ sơ không tự giải phóng lô
+#9.5 | Làm màn hình cảnh báo và hồ sơ sai lệch | FE-B |  | 1.7b | YCC_ALARM_CASE
+#9.5a | Nạp file và hàng đợi 15 phút | FE-B | R1 | 1.7b | YCC_ALARM_CASE A đến C
+- Tải CSV, xem tiến độ và dòng lỗi; danh sách xếp theo thời gian còn lại, đếm ngược
++ Cảnh báo mới hiện mà không cần tải lại trang
+#9.5b | Chi tiết hồ sơ, biểu đồ nhiệt và 4 bước xử lý | FE-B | R1 | 9.5a, 9.4 | YCC_ALARM_CASE D đến G
+- Biểu đồ số đo với dải cho phép, danh sách lô, form từng bước
++ Biểu đồ đọc được bằng bảng số khi không nhìn màu
+#9.6 | Làm rõ 4 câu hỏi về nhiệt độ và truy xuất với khách | BRSE | R1 R6 |  | Q-L4-05, Q-L4-07, Q-L4-10, Q-L4-19
+- Vượt bao nhiêu phút thì mở hồ sơ, mốc 15 phút, bò nhập khẩu, mức lệch cao
++ Bốn câu có trả lời hoặc được khách đồng ý giữ giả định
+@E10 | Truy xuất nguồn gốc | Tra xuôi và ngược; chỉ gạo và thịt bò là theo luật, hàng khác theo lô nội bộ.
+#10.1 | Viết xử lý tra cứu TRACE_SEARCH (TRC-1) | BE-B | R6 | 3.2c, 3.2d, 8.4d | TRACE_SEARCH, ADR-0010
+#10.1a | Tìm lô theo 5 loại mã và ghép nguồn, tồn, khách nhận | BE-B | R6 | 3.2c, 8.4d | TRACE_SEARCH 4.1 đến 4.5
+- Chuẩn hóa mã lô, SKU, nhà cung cấp, mã gạo, mã bò; ghép cả lịch sử giao cũ
+- Lô đã xuất phát chưa có POD vẫn hiện
++ Đếm đúng số lượng khi một lô có cả POD và lịch sử cũ
+#10.1b | Tạo index và đo với dữ liệu 3 năm | BE-B | R6 | 10.1a | TRACE_SEARCH 5, N2
+- Bộ dữ liệu 300.000 dòng xuất và 2,5 triệu lần đo, xem kế hoạch truy vấn
++ Tra dưới 60 giây ở máy chủ cỡ production
+#10.2 | Làm màn hình truy xuất ba cột | FE-B | R6 | 1.7b | YCC_TRACE
+- Nguồn vào, trong kho, khách nhận; chọn lô khi có nhiều kết quả; lịch sử nhiệt độ
+- Chỉ ghi 法令 với gạo và bò
++ Hàng thường không bị ghi là truy xuất theo luật
+@E11 | Kiểm thử hệ thống và phi chức năng | Chạy luồng đầu cuối, quyền, tải, bảo mật, khôi phục trước UAT.
+#11.1 | Chạy tự động các kịch bản nghiệm thu của phần cốt lõi | QA-A | R1 R3 R4 R5 R6 |  | Kiến trúc 9
+#11.1a | Kịch bản nhập hàng, phân bổ và kiểm xuất | QA-A | R1 R3 R4 R5 R6 | 5.3b, 2.3e | Kiến trúc 9
+- Luồng nhập, phân bổ, lấy hàng, kiểm xuất trên trình duyệt, gồm các AC liên quan
++ Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy
+#11.1b | Kịch bản lập tuyến, giao hàng và POD | QA-A | R4 | 8.5b, 8.5c, 11.1a | Kiến trúc 9
+- Lập tuyến, công bố, xuất phát, giao, ghi POD trên trình duyệt
++ Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy
+#11.1c | Kịch bản nhiệt độ, truy xuất và việc nền | QA-A | R1 R6 | 9.5b, 10.2, 11.1b | Kiến trúc 9
+- Nạp file nhiệt độ, xử lý hồ sơ, truy xuất, AC22. AC17 chờ màn hình giải phóng cách ly; AC20 và AC21 chờ thiết kế ở epic Thiết kế phần còn lại
++ Mỗi kịch bản có kết quả đạt hoặc lý do chưa chạy
+#11.2 | Kiểm ma trận quyền của 30 API với 9 vai trò | QA-A |  | 1.6b, 10.1a | common-spec 4, N9
+#11.2a | Viết bộ kiểm quyền sinh từ ma trận | QA-A |  |  | common-spec 4, N9
+- Đọc ma trận quyền, gọi từng API bằng từng vai trò, chạy trong CI
++ 100% ô của ma trận có ca kiểm thử
+#11.2b | Kiểm không tự duyệt được việc mình lập | QA-A |  | 11.2a | common-spec 4
+- Mọi loại yêu cầu cần duyệt: người lập duyệt chính việc của mình
++ Không có đường nào tự duyệt được
+#11.3 | Kiểm thử tải 80 người dùng cùng lúc | QA-A |  | 11.1 | N1
+#11.3a | Tạo dữ liệu cỡ production và kịch bản tải | QA-A |  |  | N1
+- Dữ liệu giả cỡ production, kịch bản trộn đọc và ghi của 80 người
++ Chạy lại được bằng một lệnh
+#11.3b | Chạy tải, tìm chỗ nghẽn và đo lại | QA-A |  | 11.3a | N1
+- Chạy, tìm chỗ nghẽn, đo lại sau khi sửa
++ p95 đọc từ 2 giây, ghi từ 3 giây trở xuống
+#11.4 | Rà bảo mật và sửa lỗ hổng mức cao | BE-B |  | 11.1 | N8, N10
+#11.4a | Quét mã, thư viện và ứng dụng | BE-B |  |  | N8, N10
+- Quét ba lớp, lọc báo động giả, xếp mức nghiêm trọng
++ Có danh sách lỗ hổng kèm mức và người sửa
+#11.4b | Rà tay đăng nhập, file và hàng đợi trong máy | BE-B |  | 11.4a | N8
+- Phiên, chứng chỉ thiết bị, tải và xem file, dữ liệu lưu trên điện thoại
++ Mỗi mục có kết luận kèm bằng chứng
+#11.4c | Sửa lỗ hổng mức nghiêm trọng và cao | BE-B |  | 11.4b | N8, N10
+- Sửa và quét lại. Số lượng chưa biết trước, ước cho khoảng 5 lỗ hổng
++ 0 lỗ hổng nghiêm trọng hoặc cao chưa xử lý
+#11.5 | Diễn tập khôi phục dữ liệu và hệ thống | INF-A |  | 1.2b | N3
+#11.5a | Diễn tập khôi phục Aurora theo thời điểm | INF-A |  |  | N3
+- Khôi phục về một thời điểm, kiểm số dòng và khóa ngoại
++ Mất tối đa 15 phút dữ liệu
+#11.5b | Diễn tập dựng lại ứng dụng ở vùng dự phòng | INF-A |  | 11.5a | N3
+- Dựng lại ứng dụng và trỏ tên miền sang vùng dự phòng
++ Xong trong 4 giờ, có biên bản
+#11.6 | Kiểm trợ năng, múi giờ và chữ tiếng Nhật | QA-A |  | 11.1 | N12, N13
+#11.6a | Kiểm trợ năng cho 8 màn hình | QA-A |  |  | N12
+- Công cụ tự động và dùng bằng bàn phím
++ 0 lỗi WCAG 2.2 mức A và AA
+#11.6b | Kiểm múi giờ và nhờ người Nhật đọc chữ | QA-A |  |  | N13
+- Thiết bị đặt sai múi giờ; người Nhật đọc chữ trên 8 màn hình
++ Danh sách chữ đã sửa; giờ hiển thị luôn là JST
+@E12 | Thiết kế phần còn lại | 41 màn hình LAB-4 chưa thiết kế chi tiết. Hai màn hình về giờ lái nằm ở epic Giới hạn giờ lái; 39 màn hình còn lại ở đây. Chưa chia việc code.
+#12.1 | Viết thiết kế quản lý dữ liệu gốc và ngưỡng nhiệt | BRSE | R1 |  | F-001 đến F-006
+#12.1a | Thiết kế quản lý SKU, khách và nhà cung cấp | BRSE |  |  | SCR-001, SCR-002
+- Spec màn hình, API, bảng: danh sách, sửa và duyệt, lịch sử; API danh mục cho ô chọn
++ PL duyệt theo form của LAB-4
+#12.1b | Thiết kế quản lý vị trí, xe, tài xế và phiên bản ngưỡng nhiệt | BRSE | R1 | 12.1a | SCR-003, SCR-005
+- Spec màn hình, API, bảng; phiên bản ngưỡng nhiệt có người duyệt
++ PL duyệt theo form của LAB-4
+#12.2 | Viết thiết kế lịch hẹn nhập và chỉ thị cách ly | BRSE |  |  | SCR-007, SCR-011
+- Hai màn hình, API và bảng lịch hẹn nhập hàng đang thiếu (F-006)
++ Khớp dữ liệu lịch nhập từ ERP
+#12.3 | Viết thiết kế vị trí, cất hàng và di chuyển hàng | BRSE | R1 |  | source-map
+#12.3a | Thiết kế tồn theo vị trí và cất hàng | BRSE | R1 |  | SCR-012, SCR-013
+- Hai màn hình, API; đề xuất vị trí theo dải nhiệt và sức chứa, chặn sai dải
++ PL duyệt theo form của LAB-4
+#12.3b | Thiết kế di chuyển hàng | BRSE | R1 | 12.3a | SCR-014
+- Màn hình, API chuyển vị trí
++ Mỗi lần di chuyển ghi đủ dữ liệu để dựng lại vị trí của lô
+#12.4 | Viết thiết kế kiểm kê mù và đối chiếu | BRSE |  |  | SCR-015, SCR-016
+- Hai màn hình, API, bảng phiếu kiểm kê đang thiếu (F-014), duyệt hai bước
++ Người đếm không thấy số trên hệ thống
+#12.5 | Viết thiết kế tìm tồn kho và giải phóng cách ly | BRSE | R1 |  | SCR-017, SCR-018
+- Hai màn hình, API đề nghị và duyệt giải phóng hoặc hủy (F-015, F-016)
++ Đủ để chạy kịch bản AC17
+#12.6 | Viết thiết kế đơn hàng, nhiệm vụ lấy hàng và cảnh báo hạn | BRSE | R3 R4 |  | source-map
+#12.6a | Thiết kế tạo dòng đơn tay và gom nhiệm vụ lấy hàng | BRSE |  |  | SCR-019, SCR-024
+- Hai màn hình và API
++ Có đường tạo đơn khi file ERP lỗi
+#12.6b | Thiết kế cảnh báo hạn và lịch sử giao theo khách | BRSE | R3 R4 |  | SCR-021, SCR-022
+- Hai màn hình và API: cảnh báo hạn, lịch sử giao theo khách và SKU
++ PL duyệt theo form của LAB-4
+#12.7 | Viết thiết kế trả hàng và khiếu nại | BRSE |  |  | SCR-030, SCR-031
+- Hai màn hình, API, bảng khiếu nại đang thiếu (F-031), đối chiếu với POD
++ Hàng trả nối được với lô và POD gốc
+#12.8 | Viết thiết kế nhiệt độ theo lô và hồ sơ HACCP | BRSE | R1 |  | source-map
+#12.8a | Thiết kế dòng thời gian nhiệt độ theo lô | BRSE | R1 |  | SCR-037, SCR-038
+- Hai màn hình và API
++ Xem được nhiệt độ của một lô từ lúc nhập tới lúc giao
+#12.8b | Thiết kế hồ sơ HACCP hằng ngày | BRSE | R1 |  | SCR-041, SCR-042
+- Hai màn hình, API, bảng hồ sơ HACCP còn thiếu (F-043)
++ Biết được ngày nào thiếu hồ sơ nào
+#12.9 | Viết thiết kế thu hồi hàng | BRSE | R6 |  | SCR-045, SCR-046
+- Hai màn hình, API, bảng việc phải làm của đợt thu hồi (F-049), duyệt thông báo
++ Số lượng thu hồi đối chiếu được với kết quả truy xuất
+#12.10 | Viết thiết kế báo cáo và xuất bằng chứng | BRSE |  |  | source-map
+#12.10a | Thiết kế báo cáo vận hành và giờ lái | BRSE |  |  | SCR-047
+- Màn hình, 12 báo cáo
++ Có báo cáo tuân thủ giờ lái tách phần bất khả kháng
+#12.10b | Thiết kế xuất kiểm toán và lưu trữ kèm SHA-256 | BRSE |  |  | SCR-048, SCR-049
+- Hai màn hình, luồng EV9
++ Xuất hai lần cùng điều kiện cho cùng mã băm
+#12.11 | Viết thiết kế trao đổi file ERP, mail và màn hình theo dõi | BRSE |  | 12.16 | source-map
+#12.11a | Thiết kế ba luồng file ERP và bảng theo dõi | BRSE |  |  | SCR-050, EV4, EV5
+- Màn hình theo dõi, bảng từng file ERP (F-054), hai luồng nhận và trả
++ Đủ để chạy kịch bản AC20
+#12.11b | Thiết kế gửi mail và địa chỉ nhận | BRSE |  |  | EV3
+- Bảng địa chỉ nhận theo loại mail, luồng gửi và thử lại
++ Mỗi loại mail biết gửi cho ai, lấy địa chỉ từ đâu
+#12.12 | Viết thiết kế đăng nhập, phân quyền và trang chủ | BRSE |  |  | source-map
+#12.12a | Thiết kế đăng nhập, khóa máy dùng chung và gán vai trò | BRSE |  |  | SCR-051, SCR-052, SCR-053
+- Ba màn hình và API: đăng nhập, tự khóa sau 5 phút, gán vai trò
++ admin gán vai trò có người thứ hai duyệt
+#12.12b | Thiết kế trang chủ và việc chờ duyệt | BRSE |  |  | SCR-054, SCR-060
+- Hai màn hình và API
++ Mỗi vai trò thấy đúng việc chờ của mình
+#12.13 | Viết thiết kế tra nhật ký và lưu giữ dữ liệu | BRSE |  |  | SCR-055, SCR-056, EV7
+- Hai màn hình, API duyệt xóa, bảng nhật ký duyệt đang thiếu (F-063), thứ tự xóa EV7
++ Đủ để chạy kịch bản AC21
+#12.14 | Viết thiết kế di chuyển dữ liệu cũ | BRSE | R4 |  | F-064 đến F-066
+#12.14a | Thiết kế chuyển lịch sử giao và quy mã khách cũ | BRSE | R4 |  | SCR-057
+- Màn hình, bảng đối chiếu từng dòng
++ Có cách nạp lịch sử giao 3 năm và quy mã khách cũ
+#12.14b | Thiết kế chữ ký xác nhận và hai lần diễn tập | BRSE | R4 | 12.14a | SCR-058
+- Màn hình, chữ ký xác nhận, quy trình hai lần diễn tập
++ Biết ai xác nhận từng nhóm dữ liệu
+#12.15 | Viết thiết kế màn hình vận hành | BRSE |  |  | SCR-059
+- Một màn hình: tình trạng dịch vụ, hàng đợi, sao lưu
++ Người trực biết việc nào đang hỏng
+#12.16 | Làm rõ 3 câu hỏi về file và tích hợp với khách | BRSE |  |  | Q-L4-14, Q-L4-16, Q-L4-21
+- Cỡ file tối đa, danh sách file ERP và cách hiểu đơn gửi lại, địa chỉ nhận mail
++ Ba câu có trả lời hoặc được khách đồng ý giữ giả định

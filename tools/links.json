@@ -1,0 +1,12 @@
+{
+ "repo": "https://github.com/anhlm-3565/product-b-lab5",
+ "project": "https://github.com/users/anhlm-3565/projects/1",
+ "checked": "Repo và Project để **riêng tư** như LAB-2: người chấm cần được mời vào hai repo và Project. Đã mở thử khi không đăng nhập ngày 29/12/2026: cả hai báo không tìm thấy, đúng như chủ đích.",
+ "wrote": "(chưa ghi)",
+ "batchMin": "3,9",
+ "batchMax": "6,5",
+ "pl": "Duyệt nội dung; quyết định để repo và Project riêng tư, mời người chấm",
+ "reviewOut": "2 agent soát: một cho 6 file tiếng Việt, một cho hồ sơ tiếng Nhật. Script của skill kiểm lại từng trích dẫn",
+ "reviewFound": "8 lỗi nặng, 9 lỗi nhẹ. Đáng kể: điều kiện của mốc M-02 đòi bộ ca luật giờ lái, trong khi việc đó xong sau mốc 3 ngày; DLV-4 xếp nhầm epic; ngưỡng \"3 ngày\" tính lỏng",
+ "reviewFix": "Sửa hết, trừ một chỗ giữ có chủ ý: cột chênh lệch của progress.md dùng dự báo, vì cách tính của skill chỉ thấy việc đã quá hạn"
+}
