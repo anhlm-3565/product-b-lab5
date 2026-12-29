@@ -4,7 +4,7 @@
 
 ## 1. Tổng quan
 
-- **Dựa trên:** thiết kế LAB-4 bản 0.1.0, ngày 29/12/2026.
+- **Dựa trên:** thiết kế LAB-4 bản 0.1.0, nộp ngày 29/12/2026.
 - **PREMISE:** có thay đổi so với LAB-4, xem [PREMISE.md](./PREMISE.md).
 - **Quy mô:** 12 epic, 90 issue, 144 sub-issue. Chấm điểm ở 181 việc nhỏ nhất: **790 SWP, 3.707 giờ**.
 - **Sprint giả lập:** Sprint 1, 04/01/2027 đến 15/01/2027. Báo cáo ở [progress-report.md](./progress-report.md).

@@ -42,7 +42,7 @@ w('README.md', `
 
 ## 1. Tổng quan
 
-- **Dựa trên:** thiết kế LAB-4 bản 0.1.0, ngày 29/12/2026.
+- **Dựa trên:** thiết kế LAB-4 bản 0.1.0, nộp ngày 29/12/2026.
 - **PREMISE:** có thay đổi so với LAB-4, xem [PREMISE.md](./PREMISE.md).
 - **Quy mô:** ${epics.length} epic, ${nIss} issue, ${nSub} sub-issue. Chấm điểm ở ${N} việc nhỏ nhất: **${TS} SWP, ${nf(TH)} giờ**.
 - **Sprint giả lập:** Sprint 1, ${dmy(sprintRange(1)[0])} đến ${dmy(sprintRange(1)[1])}. Báo cáo ở [progress-report.md](./progress-report.md).
